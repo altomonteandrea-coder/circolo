@@ -15,7 +15,8 @@
 		<property name="show_sql">true</property>
 
 		<mapping resource="it/unirc/pwm/circolo/model/Campo.hbm.xml" />
-		<mapping
-			resource="it/unirc/pwm/circolo/model/Persona.hbm.xml" />
+		<mapping resource="it/unirc/pwm/circolo/model/Persona.hbm.xml" />
+		<mapping resource="it/unirc/pwm/circolo/model/Prenotazione.hbm.xml" />
 	</session-factory>
+	
 </hibernate-configuration>

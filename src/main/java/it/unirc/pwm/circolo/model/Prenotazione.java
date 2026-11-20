@@ -22,4 +22,60 @@ public class Prenotazione {
 				+ ", prezzo=" + prezzo + ", campo=" + campo.getNome() + ", organizzatore=" + organizzatore.getEmail()
 				+ "]";
 	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public LocalDate getData() {
+		return data;
+	}
+
+	public void setData(LocalDate data) {
+		this.data = data;
+	}
+
+	public LocalTime getOraInizio() {
+		return oraInizio;
+	}
+
+	public void setOraInizio(LocalTime oraInizio) {
+		this.oraInizio = oraInizio;
+	}
+
+	public int getDurata() {
+		return durata;
+	}
+
+	public void setDurata(int durata) {
+		this.durata = durata;
+	}
+
+	public double getPrezzo() {
+		return prezzo;
+	}
+
+	public void setPrezzo(double prezzo) {
+		this.prezzo = prezzo;
+	}
+
+	public Campo getCampo() {
+		return campo;
+	}
+
+	public void setCampo(Campo campo) {
+		this.campo = campo;
+	}
+
+	public Giocatore getOrganizzatore() {
+		return organizzatore;
+	}
+
+	public void setOrganizzatore(Giocatore organizzatore) {
+		this.organizzatore = organizzatore;
+	}
 }

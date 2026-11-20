@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping
+	package="it.unirc.pwm.circolo.model">
+	<class name="Prenotazione">
+		<id name="id">
+			<generator class="identity" />
+		</id>
+		<property name="data" not-null="true" />
+		<property name="oraInizio" not-null="true" />
+		<property name="durata" not-null="true" />
+		<property name="prezzo" not-null="true" />
+
+		<many-to-one name="campo" column="campo_id"
+			not-null="true" lazy="false" />
+		<many-to-one name="organizzatore"
+			column="organizzatore_id" not-null="true" lazy="false" />
+	</class>
+</hibernate-mapping>
