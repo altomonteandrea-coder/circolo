@@ -1,0 +1,62 @@
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 6.0//EN" "https://struts.apache.org/dtds/struts-6.0.dtd">
+
+<struts>
+
+	<!-- For the purposes of the book, we will leave devMode set to true. This 
+		allows several things to occur including provision of debugging level information 
+		on error pages as well as reloading of various resources with each request. -->
+	<constant name="struts.devMode" value="true" />
+ 		<!-- You can define packages directly in this file, but its probably best 
+		to modularize the configuration files with separate xml files for each package. 
+		Ultimately its all the same because the include element, seen below, pulls 
+		the included configuration document directly in to the primary document. 
+		The only thing to consider is that a referenced element must have been declared 
+		above the referring element. -->
+
+	<!-- This is the menu action that will allow the reader to see the different 
+		samples actions from the different chapters in a menu format. We declare 
+		it here, in the root namespace, because its not really related to any of 
+		the specific examples or chapters, its just a kind of utility for the whole 
+		application. -->
+		
+	<!-- Disattiva l'obbligo di annotare i setter con @StrutsParameter - porre a false -->
+    <constant name="struts.parameters.requireAnnotations" value="false" />	
+    
+    
+   	<!-- Avendo usato un passaggio di parametri con JavaBeans devo autorizzarlo esplicitamente -->
+	
+	<!-- 
+	<constant name="struts.allowlist.classes" value="it.unirc.pwm.esempio02.User" />
+	 -->
+	
+	<!-- Autorizzo il passaggio di parametri con JavaBeans per tutte le altre esercitazioni --> 
+	<constant name="struts.allowlist.packageNames" value="it.unirc.pwm" />	
+	 
+		
+	<package name="default" namespace="/" extends="struts-default">
+		<action name="Menu">
+			<result>/menu/Menu.jsp</result>
+		</action>
+	</package>
+
+	<include file="it/unirc/pwm/esempio01/esempio01.xml" />
+	<include file="it/unirc/pwm/esempio02/esempio02.xml" />
+	<include file="it/unirc/pwm/esempio03/esempio03.xml" />
+	<include file="it/unirc/pwm/esempio04/esempio04.xml" />
+	<include file="it/unirc/pwm/esempio05/esempio05.xml" />
+	<include file="it/unirc/pwm/esempio06/esempio06.xml" />
+	<include file="it/unirc/pwm/esempio07/esempio07.xml" />
+	<include file="it/unirc/pwm/esempio08/esempio08.xml" />
+	<include file="it/unirc/pwm/esempio09/esempio09.xml" />
+	<include file="it/unirc/pwm/esempio09ok/esempio09ok.xml" />
+	<include file="it/unirc/pwm/esempio09ok2/esempio09ok2.xml" />
+	<include file="it/unirc/pwm/esempio10/esempio10.xml" />
+	<include file="it/unirc/pwm/esempio11/esempio11.xml" />
+	<include file="it/unirc/pwm/esempio12/esempio12.xml" />
+	<include file="it/unirc/pwm/esempio13/esempio13.xml" />
+	<include file="it/unirc/pwm/esempio14/esempio14.xml" />
+	<include file="it/unirc/pwm/esempio15/esempio15.xml" />
+
+
+
+</struts>

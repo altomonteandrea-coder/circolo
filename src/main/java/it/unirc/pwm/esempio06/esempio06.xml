@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 6.0//EN"
+        "https://struts.apache.org/dtds/struts-6.0.dtd">
+
+<struts>
+	<package name="esempio06" namespace="/esempio06" extends="struts-default">
+		<action name="Registration" class="it.unirc.pwm.esempio06.Registration">
+			<result>/esempio06/Registration.jsp</result>
+		</action>
+
+		<action name="Register" class="it.unirc.pwm.esempio06.Register">
+			<result name="success">/esempio06/RegistrationOk.jsp</result>
+			<result name="input">/esempio06/Registration.jsp</result>
+		</action>
+	</package>
+</struts>

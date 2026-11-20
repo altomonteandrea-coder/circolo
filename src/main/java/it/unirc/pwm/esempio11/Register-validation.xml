@@ -1,0 +1,30 @@
+<!DOCTYPE validators PUBLIC "-//Apache Struts//XWork Validator 1.0.3//EN"
+        "https://struts.apache.org/dtds/xwork-validator-1.0.3.dtd">
+<validators>
+	<field name="user.password">
+		<field-validator type="requiredstring">
+			<message key="password.required"></message>
+		</field-validator>
+		<field-validator type="stringlength">
+			<param name="maxLength">10</param>
+			<param name="minLength">6</param>
+			<message>La password deve essere compresa tra 6 e 10 caratteri.
+			</message>
+		</field-validator>
+		<field-validator type="passwordstrenght">
+			<message>La password deve contenere caratteri minuscoli, maiuscoli e
+				numeri.</message>
+		</field-validator>
+	</field>
+	<field name="user.username">
+		<field-validator type="requiredstring">
+			<message>Username is required.</message>
+		</field-validator>
+		<field-validator type="stringlength">
+			<param name="maxLength">8</param>
+			<param name="minLength">5</param>
+			<message>L'username ${username} non è valido, deve essere compreso
+				tra ${minLength} e ${maxLength} caratteri. </message>
+		</field-validator>
+	</field>
+</validators>
