@@ -8,6 +8,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 
 import it.unirc.pwm.circolo.model.Campo;
+import it.unirc.pwm.circolo.model.Giocatore;
 import it.unirc.pwm.circolo.model.Prenotazione;
 import it.unirc.pwm.circolo.util.HibernateUtil;
 
@@ -117,6 +118,17 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 				}
 			}
 			return true;
+		} finally {
+			session.close();
+		}
+	}
+
+	@Override
+	public List<Prenotazione> getPrenotazioniDi(Giocatore g) {
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		try {
+			return session.createQuery("from Prenotazione where organizzatore.id = :id order by data, oraInizio",
+					Prenotazione.class).setParameter("id", g.getId()).list();
 		} finally {
 			session.close();
 		}

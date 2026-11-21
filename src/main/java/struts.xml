@@ -45,6 +45,17 @@
 			<result name="success">/prenotazioneOk.jsp</result>
 			<result name="login" type="redirectAction">loginForm</result>
 		</action>
+		<action name="miePrenotazioni"
+			class="it.unirc.pwm.circolo.action.MiePrenotazioniAction">
+			<result>/miePrenotazioni.jsp</result>
+			<result name="login" type="redirectAction">loginForm</result>
+		</action>
+
+		<action name="disdici"
+			class="it.unirc.pwm.circolo.action.DisdiciAction">
+			<result type="redirectAction">miePrenotazioni</result>
+			<result name="login" type="redirectAction">loginForm</result>
+		</action>
 	</package>
 
 	<include file="it/unirc/pwm/esempio01/esempio01.xml" />

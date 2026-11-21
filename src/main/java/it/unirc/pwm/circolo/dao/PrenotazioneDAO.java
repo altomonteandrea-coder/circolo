@@ -5,6 +5,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 import it.unirc.pwm.circolo.model.Campo;
+import it.unirc.pwm.circolo.model.Giocatore;
 import it.unirc.pwm.circolo.model.Prenotazione;
 
 public interface PrenotazioneDAO {
@@ -15,6 +16,8 @@ public interface PrenotazioneDAO {
 	public Prenotazione getPrenotazione(int id);
 
 	public List<Prenotazione> getPrenotazioni();
+
+	public List<Prenotazione> getPrenotazioniDi(Giocatore g);
 
 	public boolean eliminaPrenotazione(Prenotazione p);
 
