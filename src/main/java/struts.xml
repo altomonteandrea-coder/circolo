@@ -14,15 +14,14 @@
 		value="it.unirc.pwm" />
 
 	<package name="default" namespace="/" extends="struts-default">
-		<action name="Menu">
-			<result>/menu/Menu.jsp</result>
-		</action>
 
-		<!-- Circolo: elenco dei campi -->
+		<!-- Elenco dei campi -->
 		<action name="campi"
 			class="it.unirc.pwm.circolo.action.CampiAction">
 			<result>/campi.jsp</result>
 		</action>
+
+		<!-- Login e logout -->
 		<action name="loginForm">
 			<result>/login.jsp</result>
 		</action>
@@ -33,6 +32,12 @@
 			<result name="success" type="redirectAction">campi</result>
 		</action>
 
+		<action name="logout"
+			class="it.unirc.pwm.circolo.action.LogoutAction">
+			<result type="redirectAction">loginForm</result>
+		</action>
+
+		<!-- Prenotazione -->
 		<action name="prenotaForm"
 			class="it.unirc.pwm.circolo.action.PrenotaAction" method="form">
 			<result name="input">/prenota.jsp</result>
@@ -45,6 +50,8 @@
 			<result name="success">/prenotazioneOk.jsp</result>
 			<result name="login" type="redirectAction">loginForm</result>
 		</action>
+
+		<!-- Le mie prenotazioni e disdetta -->
 		<action name="miePrenotazioni"
 			class="it.unirc.pwm.circolo.action.MiePrenotazioniAction">
 			<result>/miePrenotazioni.jsp</result>
@@ -56,24 +63,7 @@
 			<result type="redirectAction">miePrenotazioni</result>
 			<result name="login" type="redirectAction">loginForm</result>
 		</action>
-	</package>
 
-	<include file="it/unirc/pwm/esempio01/esempio01.xml" />
-	<include file="it/unirc/pwm/esempio02/esempio02.xml" />
-	<include file="it/unirc/pwm/esempio03/esempio03.xml" />
-	<include file="it/unirc/pwm/esempio04/esempio04.xml" />
-	<include file="it/unirc/pwm/esempio05/esempio05.xml" />
-	<include file="it/unirc/pwm/esempio06/esempio06.xml" />
-	<include file="it/unirc/pwm/esempio07/esempio07.xml" />
-	<include file="it/unirc/pwm/esempio08/esempio08.xml" />
-	<include file="it/unirc/pwm/esempio09/esempio09.xml" />
-	<include file="it/unirc/pwm/esempio09ok/esempio09ok.xml" />
-	<include file="it/unirc/pwm/esempio09ok2/esempio09ok2.xml" />
-	<include file="it/unirc/pwm/esempio10/esempio10.xml" />
-	<include file="it/unirc/pwm/esempio11/esempio11.xml" />
-	<include file="it/unirc/pwm/esempio12/esempio12.xml" />
-	<include file="it/unirc/pwm/esempio13/esempio13.xml" />
-	<include file="it/unirc/pwm/esempio14/esempio14.xml" />
-	<include file="it/unirc/pwm/esempio15/esempio15.xml" />
+	</package>
 
 </struts>
