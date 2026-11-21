@@ -8,6 +8,10 @@
 		<a href="miePrenotazioni.action">Le mie prenotazioni</a> |
 		<a href="logout.action">Esci</a>
 	</s:if>
+	<s:elseif test="#session.admin != null">
+		<a href="adminPrenotazioni.action">Tutte le prenotazioni</a> |
+		<a href="logout.action">Esci</a>
+	</s:elseif>
 	<s:else>
 		<a href="loginForm.action">Accedi</a> |
 		<a href="registrazioneForm.action">Registrati</a>

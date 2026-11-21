@@ -15,13 +15,18 @@
 
 	<package name="default" namespace="/" extends="struts-default">
 
-		<!-- Elenco dei campi -->
+		<!-- Campi e disponibilità -->
 		<action name="campi"
 			class="it.unirc.pwm.circolo.action.CampiAction">
 			<result>/campi.jsp</result>
 		</action>
 
-		<!-- Login e logout -->
+		<action name="disponibilita"
+			class="it.unirc.pwm.circolo.action.DisponibilitaAction">
+			<result>/disponibilita.jsp</result>
+		</action>
+
+		<!-- Login, logout e registrazione -->
 		<action name="loginForm">
 			<result>/login.jsp</result>
 		</action>
@@ -30,13 +35,14 @@
 			class="it.unirc.pwm.circolo.action.LoginAction">
 			<result name="input">/login.jsp</result>
 			<result name="success" type="redirectAction">disponibilita</result>
+			<result name="admin" type="redirectAction">adminPrenotazioni</result>
 		</action>
 
 		<action name="logout"
 			class="it.unirc.pwm.circolo.action.LogoutAction">
 			<result type="redirectAction">loginForm</result>
 		</action>
-		<!-- Registrazione -->
+
 		<action name="registrazioneForm">
 			<result>/registrazione.jsp</result>
 		</action>
@@ -47,7 +53,7 @@
 			<result name="success" type="redirectAction">disponibilita</result>
 		</action>
 
-		<!-- Prenotazione -->
+		<!-- Giocatore: prenotazioni -->
 		<action name="prenotaForm"
 			class="it.unirc.pwm.circolo.action.PrenotaAction" method="form">
 			<result name="input">/prenota.jsp</result>
@@ -61,7 +67,6 @@
 			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
-		<!-- Le mie prenotazioni e disdetta -->
 		<action name="miePrenotazioni"
 			class="it.unirc.pwm.circolo.action.MiePrenotazioniAction">
 			<result>/miePrenotazioni.jsp</result>
@@ -73,10 +78,18 @@
 			<result type="redirectAction">miePrenotazioni</result>
 			<result name="login" type="redirectAction">loginForm</result>
 		</action>
-		<!-- Disponibilità per giorno e ora -->
-		<action name="disponibilita"
-			class="it.unirc.pwm.circolo.action.DisponibilitaAction">
-			<result>/disponibilita.jsp</result>
+
+		<!-- Amministratore -->
+		<action name="adminPrenotazioni"
+			class="it.unirc.pwm.circolo.action.AdminPrenotazioniAction">
+			<result>/adminPrenotazioni.jsp</result>
+			<result name="login" type="redirectAction">loginForm</result>
+		</action>
+
+		<action name="adminElimina"
+			class="it.unirc.pwm.circolo.action.AdminEliminaAction">
+			<result type="redirectAction">adminPrenotazioni</result>
+			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
 	</package>

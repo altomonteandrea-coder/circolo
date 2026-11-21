@@ -127,8 +127,7 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 	public List<Prenotazione> getPrenotazioniDi(Giocatore g) {
 		Session session = HibernateUtil.getSessionFactory().openSession();
 		try {
-			return session.createQuery("from Prenotazione where organizzatore.id = :id order by data, oraInizio",
-					Prenotazione.class).setParameter("id", g.getId()).list();
+			return session.createQuery("from Prenotazione order by data, oraInizio", Prenotazione.class).list();
 		} finally {
 			session.close();
 		}
