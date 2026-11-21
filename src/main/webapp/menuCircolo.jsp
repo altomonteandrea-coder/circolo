@@ -9,7 +9,8 @@
 		<a href="logout.action">Esci</a>
 	</s:if>
 	<s:else>
-		<a href="loginForm.action">Accedi</a>
+		<a href="loginForm.action">Accedi</a> |
+		<a href="registrazioneForm.action">Registrati</a>
 	</s:else>
 </p>
 <hr>

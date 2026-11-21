@@ -29,12 +29,22 @@
 		<action name="login"
 			class="it.unirc.pwm.circolo.action.LoginAction">
 			<result name="input">/login.jsp</result>
-			<result name="success" type="redirectAction">campi</result>
+			<result name="success" type="redirectAction">disponibilita</result>
 		</action>
 
 		<action name="logout"
 			class="it.unirc.pwm.circolo.action.LogoutAction">
 			<result type="redirectAction">loginForm</result>
+		</action>
+		<!-- Registrazione -->
+		<action name="registrazioneForm">
+			<result>/registrazione.jsp</result>
+		</action>
+
+		<action name="registrazione"
+			class="it.unirc.pwm.circolo.action.RegistrazioneAction">
+			<result name="input">/registrazione.jsp</result>
+			<result name="success" type="redirectAction">disponibilita</result>
 		</action>
 
 		<!-- Prenotazione -->

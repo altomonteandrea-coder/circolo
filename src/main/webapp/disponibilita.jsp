@@ -6,7 +6,10 @@
 </head>
 <body>
 	<%@ include file="menuCircolo.jsp"%>
-	<h1>Disponibilità dei campi</h1>
+	<h1>
+		Disponibilità del
+		<s:property value="data" />
+	</h1>
 
 	<s:form action="disponibilita">
 		<s:textfield name="data" label="Giorno" type="date"
@@ -27,7 +30,9 @@
 					<td><s:if test="top == 'libero'">
 							<a
 								href="prenotaForm.action?idCampo=<s:property value="campi[#st.index].id" />&data=<s:property value="data" />&ora=<s:property value="ora" />">libero</a>
-						</s:if> <s:else>occupato</s:else></td>
+						</s:if> <s:else>
+							<s:property />
+						</s:else></td>
 				</s:iterator>
 			</tr>
 		</s:iterator>
