@@ -1,10 +1,13 @@
 package it.unirc.pwm.circolo.dao;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import it.unirc.pwm.circolo.model.Campo;
 import it.unirc.pwm.circolo.model.Prenotazione;
 import it.unirc.pwm.circolo.util.HibernateUtil;
 
@@ -92,6 +95,28 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 				tx.rollback();
 			e.printStackTrace();
 			return false;
+		} finally {
+			session.close();
+		}
+	}
+
+	@Override
+	public boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata) {
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		try {
+			List<Prenotazione> esistenti = session
+					.createQuery("from Prenotazione where campo.id = :idCampo and data = :data", Prenotazione.class)
+					.setParameter("idCampo", campo.getId()).setParameter("data", data).list();
+
+			LocalTime fineNuova = inizio.plusMinutes(durata);
+			for (Prenotazione p : esistenti) {
+				LocalTime inizioEsistente = p.getOraInizio();
+				LocalTime fineEsistente = inizioEsistente.plusMinutes(p.getDurata());
+				if (inizio.isBefore(fineEsistente) && inizioEsistente.isBefore(fineNuova)) {
+					return false;
+				}
+			}
+			return true;
 		} finally {
 			session.close();
 		}
