@@ -2,40 +2,35 @@
 
 <struts>
 
-	<!-- For the purposes of the book, we will leave devMode set to true. This 
-		allows several things to occur including provision of debugging level information 
-		on error pages as well as reloading of various resources with each request. -->
 	<constant name="struts.devMode" value="true" />
- 		<!-- You can define packages directly in this file, but its probably best 
-		to modularize the configuration files with separate xml files for each package. 
-		Ultimately its all the same because the include element, seen below, pulls 
-		the included configuration document directly in to the primary document. 
-		The only thing to consider is that a referenced element must have been declared 
-		above the referring element. -->
 
-	<!-- This is the menu action that will allow the reader to see the different 
-		samples actions from the different chapters in a menu format. We declare 
-		it here, in the root namespace, because its not really related to any of 
-		the specific examples or chapters, its just a kind of utility for the whole 
-		application. -->
-		
-	<!-- Disattiva l'obbligo di annotare i setter con @StrutsParameter - porre a false -->
-    <constant name="struts.parameters.requireAnnotations" value="false" />	
-    
-    
-   	<!-- Avendo usato un passaggio di parametri con JavaBeans devo autorizzarlo esplicitamente -->
-	
-	<!-- 
-	<constant name="struts.allowlist.classes" value="it.unirc.pwm.esempio02.User" />
-	 -->
-	
-	<!-- Autorizzo il passaggio di parametri con JavaBeans per tutte le altre esercitazioni --> 
-	<constant name="struts.allowlist.packageNames" value="it.unirc.pwm" />	
-	 
-		
+	<!-- Disattiva l'obbligo di annotare i setter con @StrutsParameter -->
+	<constant name="struts.parameters.requireAnnotations"
+		value="false" />
+
+	<!-- Autorizza il passaggio di parametri con JavaBeans per tutti i package 
+		it.unirc.pwm -->
+	<constant name="struts.allowlist.packageNames"
+		value="it.unirc.pwm" />
+
 	<package name="default" namespace="/" extends="struts-default">
 		<action name="Menu">
 			<result>/menu/Menu.jsp</result>
+		</action>
+
+		<!-- Circolo: elenco dei campi -->
+		<action name="campi"
+			class="it.unirc.pwm.circolo.action.CampiAction">
+			<result>/campi.jsp</result>
+		</action>
+		<action name="loginForm">
+			<result>/login.jsp</result>
+		</action>
+
+		<action name="login"
+			class="it.unirc.pwm.circolo.action.LoginAction">
+			<result name="input">/login.jsp</result>
+			<result name="success" type="redirectAction">campi</result>
 		</action>
 	</package>
 
@@ -56,7 +51,5 @@
 	<include file="it/unirc/pwm/esempio13/esempio13.xml" />
 	<include file="it/unirc/pwm/esempio14/esempio14.xml" />
 	<include file="it/unirc/pwm/esempio15/esempio15.xml" />
-
-
 
 </struts>
