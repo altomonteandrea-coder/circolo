@@ -5,6 +5,7 @@
 <title>Le mie prenotazioni</title>
 </head>
 <body>
+	<%@ include file="menuCircolo.jsp"%>
 	<h1>Le mie prenotazioni</h1>
 	<p>
 		Ciao
@@ -30,8 +31,4 @@
 			</tr>
 		</s:iterator>
 	</table>
-	<p>
-		<a href="prenotaForm.action">Nuova prenotazione</a>
-	</p>
 </body>
-</html>

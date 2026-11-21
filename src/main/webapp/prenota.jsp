@@ -21,4 +21,5 @@
 		<s:submit value="Prenota" />
 	</s:form>
 </body>
+<%@ include file="menuCircolo.jsp"%>
 </html>

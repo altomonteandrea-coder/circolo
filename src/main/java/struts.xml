@@ -63,6 +63,11 @@
 			<result type="redirectAction">miePrenotazioni</result>
 			<result name="login" type="redirectAction">loginForm</result>
 		</action>
+		<!-- Disponibilità per giorno e ora -->
+		<action name="disponibilita"
+			class="it.unirc.pwm.circolo.action.DisponibilitaAction">
+			<result>/disponibilita.jsp</result>
+		</action>
 
 	</package>
 

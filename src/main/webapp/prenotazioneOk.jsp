@@ -22,4 +22,5 @@
 		<a href="campi.action">Torna ai campi</a>
 	</p>
 </body>
+<%@ include file="menuCircolo.jsp"%>
 </html>

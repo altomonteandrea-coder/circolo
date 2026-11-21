@@ -2,9 +2,10 @@
 <%@ taglib prefix="s" uri="/struts-tags"%>
 <html>
 <head>
-<title>Disponibilità</title>
+<title>Campi e prezzi</title>
 </head>
 <body>
+	<%@ include file="menuCircolo.jsp"%>
 	<h1>Campi del circolo Faraone</h1>
 	<p>
 		Ciao
