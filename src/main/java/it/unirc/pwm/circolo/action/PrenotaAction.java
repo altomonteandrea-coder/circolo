@@ -1,6 +1,7 @@
 package it.unirc.pwm.circolo.action;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -57,6 +58,13 @@ public class PrenotaAction extends ActionSupport {
 		LocalDate giorno = LocalDate.parse(data);
 		LocalTime inizio = LocalTime.parse(ora);
 
+		// niente prenotazioni nel passato
+		if (LocalDateTime.of(giorno, inizio).isBefore(LocalDateTime.now())) {
+			addActionError("Non puoi prenotare nel passato");
+			return INPUT;
+		}
+
+		// niente sovrapposizioni sullo stesso campo
 		if (!prenotazioneDao.campoLibero(campo, giorno, inizio, durata)) {
 			addActionError("Il campo è già occupato in quell'orario");
 			return INPUT;
