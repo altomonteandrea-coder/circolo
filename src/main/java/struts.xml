@@ -32,6 +32,19 @@
 			<result name="input">/login.jsp</result>
 			<result name="success" type="redirectAction">campi</result>
 		</action>
+
+		<action name="prenotaForm"
+			class="it.unirc.pwm.circolo.action.PrenotaAction" method="form">
+			<result name="input">/prenota.jsp</result>
+			<result name="login" type="redirectAction">loginForm</result>
+		</action>
+
+		<action name="prenota"
+			class="it.unirc.pwm.circolo.action.PrenotaAction">
+			<result name="input">/prenota.jsp</result>
+			<result name="success">/prenotazioneOk.jsp</result>
+			<result name="login" type="redirectAction">loginForm</result>
+		</action>
 	</package>
 
 	<include file="it/unirc/pwm/esempio01/esempio01.xml" />
