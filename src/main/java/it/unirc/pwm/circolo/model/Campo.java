@@ -10,6 +10,7 @@ public abstract class Campo {
 	private double tariffa60;
 	private double tariffa90;
 	private String motivoChiusura; // es. "manutenzione ordinaria"
+	private LocalDate chiusoDal; // facoltativa: prima di questa data il campo è ancora aperto
 	private LocalDate chiusoFino; // facoltativa: dopo questa data il campo si riapre da solo
 
 	public Campo() {
@@ -19,7 +20,11 @@ public abstract class Campo {
 	public boolean apertoIl(LocalDate giorno) {
 		if (attivo)
 			return true;
-		return chiusoFino != null && giorno.isAfter(chiusoFino);
+		if (chiusoDal != null && giorno.isBefore(chiusoDal))
+			return true; // la chiusura non è ancora cominciata
+		if (chiusoFino != null && giorno.isAfter(chiusoFino))
+			return true; // la chiusura è già finita
+		return false; // il giorno è dentro il periodo di chiusura
 	}
 
 	public int getId() {
@@ -68,6 +73,14 @@ public abstract class Campo {
 
 	public void setMotivoChiusura(String motivoChiusura) {
 		this.motivoChiusura = motivoChiusura;
+	}
+
+	public LocalDate getChiusoDal() {
+		return chiusoDal;
+	}
+
+	public void setChiusoDal(LocalDate chiusoDal) {
+		this.chiusoDal = chiusoDal;
 	}
 
 	public LocalDate getChiusoFino() {

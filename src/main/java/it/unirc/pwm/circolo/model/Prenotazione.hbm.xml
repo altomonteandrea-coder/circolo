@@ -14,6 +14,8 @@
 		<many-to-one name="campo" column="campo_id"
 			not-null="true" lazy="false" />
 		<many-to-one name="organizzatore"
-			column="organizzatore_id" not-null="true" lazy="false" />
+			column="organizzatore_id" lazy="false" />
+		<property name="nomeOspite" />
+		<property name="telefonoOspite" />
 	</class>
 </hibernate-mapping>

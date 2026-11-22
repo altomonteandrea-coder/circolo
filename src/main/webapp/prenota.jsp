@@ -5,13 +5,20 @@
 <title>Prenota</title>
 </head>
 <body>
+	<%@ include file="menuCircolo.jsp"%>
 	<h1>Prenota un campo</h1>
-	<p>
-		Ciao
-		<s:property value="#session.giocatore.nome" />
-	</p>
 	<s:actionerror />
 	<s:form action="prenota">
+		<s:hidden name="id" />
+		<s:if test="#session.admin != null">
+			<s:select id="sceltaGiocatore" name="idGiocatore"
+				label="Per il giocatore" list="giocatori" listKey="id"
+				listValue="nome + ' ' + cognome" headerKey="0"
+				headerValue="Ospite (non registrato)" onchange="aggiornaOspite()" />
+			<s:textfield id="nomeOspite" name="nomeOspite" label="Nome ospite" />
+			<s:textfield id="telefonoOspite" name="telefonoOspite"
+				label="Telefono ospite" />
+		</s:if>
 		<s:select name="idCampo" label="Campo" list="campi" listKey="id"
 			listValue="nome" />
 		<s:textfield name="data" label="Data" type="date" />
@@ -20,6 +27,17 @@
 			list="#{'60':'60 minuti', '90':'90 minuti'}" />
 		<s:submit value="Prenota" />
 	</s:form>
+
+	<s:if test="#session.admin != null">
+		<script>
+			// i campi dell'ospite si possono scrivere solo se è scelto "Ospite" (valore 0)
+			function aggiornaOspite() {
+				var ospite = document.getElementById('sceltaGiocatore').value == '0';
+				document.getElementById('nomeOspite').disabled = !ospite;
+				document.getElementById('telefonoOspite').disabled = !ospite;
+			}
+			aggiornaOspite(); // anche all'apertura della pagina
+		</script>
+	</s:if>
 </body>
-<%@ include file="menuCircolo.jsp"%>
 </html>

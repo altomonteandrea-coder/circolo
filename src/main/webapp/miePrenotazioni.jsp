@@ -7,10 +7,6 @@
 <body>
 	<%@ include file="menuCircolo.jsp"%>
 	<h1>Le mie prenotazioni</h1>
-	<p>
-		Ciao
-		<s:property value="#session.giocatore.nome" />
-	</p>
 	<table border="1" cellpadding="6">
 		<tr>
 			<th>Data</th>
@@ -18,6 +14,7 @@
 			<th>Durata</th>
 			<th>Campo</th>
 			<th>Prezzo</th>
+			<th>Avviso</th>
 			<th></th>
 		</tr>
 		<s:iterator value="prenotazioni">
@@ -27,8 +24,16 @@
 				<td><s:property value="durata" /> min</td>
 				<td><s:property value="campo.nome" /></td>
 				<td><s:property value="prezzo" /> €</td>
-				<td><a href="disdici.action?id=<s:property value="id" />">Disdici</a></td>
+				<td><s:if test="inConflitto()">
+						<b>Attenzione: campo chiuso (<s:property
+								value="campo.motivoChiusura" />). Modifica o disdici.
+						</b>
+					</s:if></td>
+				<td><a href="prenotaForm.action?id=<s:property value="id" />">Modifica</a>
+					| <a href="disdici.action?id=<s:property value="id" />">Disdici</a>
+				</td>
 			</tr>
 		</s:iterator>
 	</table>
 </body>
+</html>

@@ -13,6 +13,7 @@
 	<s:form action="adminChiudiCampo">
 		<s:hidden name="id" />
 		<s:textfield name="motivo" label="Motivo" />
+		<s:textfield name="dal" label="Chiuso dal (facoltativo)" type="date" />
 		<s:textfield name="fino" label="Chiuso fino al (facoltativo)"
 			type="date" />
 		<s:submit value="Chiudi il campo" />

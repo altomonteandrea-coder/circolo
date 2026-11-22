@@ -47,7 +47,18 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 	public List<Prenotazione> getPrenotazioni() {
 		Session session = HibernateUtil.getSessionFactory().openSession();
 		try {
-			return session.createQuery("from Prenotazione", Prenotazione.class).list();
+			return session.createQuery("from Prenotazione order by data, oraInizio", Prenotazione.class).list();
+		} finally {
+			session.close();
+		}
+	}
+
+	@Override
+	public List<Prenotazione> getPrenotazioniDi(Giocatore g) {
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		try {
+			return session.createQuery("from Prenotazione where organizzatore.id = :id order by data, oraInizio",
+					Prenotazione.class).setParameter("id", g.getId()).list();
 		} finally {
 			session.close();
 		}
@@ -101,8 +112,15 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 		}
 	}
 
+	// controllo per una prenotazione nuova: non c'è niente da ignorare
 	@Override
 	public boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata) {
+		return campoLibero(campo, data, inizio, durata, 0);
+	}
+
+	// controllo che ignora la prenotazione che si sta modificando
+	@Override
+	public boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata, int idDaIgnorare) {
 		Session session = HibernateUtil.getSessionFactory().openSession();
 		try {
 			List<Prenotazione> esistenti = session
@@ -111,6 +129,8 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 
 			LocalTime fineNuova = inizio.plusMinutes(durata);
 			for (Prenotazione p : esistenti) {
+				if (p.getId() == idDaIgnorare)
+					continue; // è la prenotazione che sto modificando
 				LocalTime inizioEsistente = p.getOraInizio();
 				LocalTime fineEsistente = inizioEsistente.plusMinutes(p.getDurata());
 				if (inizio.isBefore(fineEsistente) && inizioEsistente.isBefore(fineNuova)) {
@@ -118,16 +138,6 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 				}
 			}
 			return true;
-		} finally {
-			session.close();
-		}
-	}
-
-	@Override
-	public List<Prenotazione> getPrenotazioniDi(Giocatore g) {
-		Session session = HibernateUtil.getSessionFactory().openSession();
-		try {
-			return session.createQuery("from Prenotazione order by data, oraInizio", Prenotazione.class).list();
 		} finally {
 			session.close();
 		}

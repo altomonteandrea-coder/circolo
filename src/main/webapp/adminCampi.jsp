@@ -21,9 +21,13 @@
 				<td><s:property value="tariffa60" /> €</td>
 				<td><s:property value="tariffa90" /> €</td>
 				<td><s:if test="attivo">aperto</s:if> <s:else>
-						chiuso – <s:property value="motivoChiusura" />
-						<s:if test="chiusoFino != null">(fino al <s:property
-								value="chiusoFino" />)</s:if>
+						chiusura – <s:property value="motivoChiusura" />
+						<s:if test="chiusoDal != null">dal <s:property
+								value="chiusoDal" />
+						</s:if>
+						<s:if test="chiusoFino != null">al <s:property
+								value="chiusoFino" />
+						</s:if>
 					</s:else></td>
 				<td><s:if test="attivo">
 						<a href="adminChiudiForm.action?id=<s:property value="id" />">Chiudi</a>

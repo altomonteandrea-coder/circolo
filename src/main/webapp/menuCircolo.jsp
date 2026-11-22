@@ -9,6 +9,7 @@
 		<a href="logout.action">Esci</a>
 	</s:if>
 	<s:elseif test="#session.admin != null">
+		<a href="prenotaForm.action">Prenota</a> |
 		<a href="adminPrenotazioni.action">Tutte le prenotazioni</a> |
 		<a href="adminCampi.action">Gestione campi</a> |
 		<a href="logout.action">Esci</a>

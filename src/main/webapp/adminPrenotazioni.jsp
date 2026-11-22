@@ -13,8 +13,9 @@
 			<th>Ora</th>
 			<th>Durata</th>
 			<th>Campo</th>
-			<th>Giocatore</th>
+			<th>Intestata a</th>
 			<th>Prezzo</th>
+			<th>Avviso</th>
 			<th></th>
 		</tr>
 		<s:iterator value="prenotazioni">
@@ -23,10 +24,15 @@
 				<td><s:property value="oraInizio" /></td>
 				<td><s:property value="durata" /> min</td>
 				<td><s:property value="campo.nome" /></td>
-				<td><s:property value="organizzatore.nome" /> <s:property
-						value="organizzatore.cognome" /></td>
+				<td><s:property value="intestatario()" /></td>
 				<td><s:property value="prezzo" /> €</td>
-				<td><a href="adminElimina.action?id=<s:property value="id" />">Elimina</a></td>
+				<td><s:if test="inConflitto()">
+						<b>Campo chiuso: avvisare al <s:property
+								value="telefonoContatto()" /></b>
+					</s:if></td>
+				<td><a href="prenotaForm.action?id=<s:property value="id" />">Modifica</a>
+					| <a href="adminElimina.action?id=<s:property value="id" />">Elimina</a>
+				</td>
 			</tr>
 		</s:iterator>
 	</table>

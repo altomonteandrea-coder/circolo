@@ -21,8 +21,9 @@ public class DisdiciAction extends ActionSupport {
 		PrenotazioneDAO dao = new PrenotazioneDAOHibernateImpl();
 		Prenotazione p = dao.getPrenotazione(id);
 
-		// si può disdire solo una prenotazione che esiste ed è propria
-		if (p != null && p.getOrganizzatore().getId() == giocatore.getId())
+		// si può disdire solo una prenotazione che esiste, ha un organizzatore ed è
+		// propria
+		if (p != null && p.getOrganizzatore() != null && p.getOrganizzatore().getId() == giocatore.getId())
 			dao.eliminaPrenotazione(p);
 
 		return SUCCESS;

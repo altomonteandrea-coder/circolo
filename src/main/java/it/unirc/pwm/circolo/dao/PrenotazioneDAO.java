@@ -11,8 +11,6 @@ import it.unirc.pwm.circolo.model.Prenotazione;
 public interface PrenotazioneDAO {
 	public boolean salvaPrenotazione(Prenotazione p);
 
-	public boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata);
-
 	public Prenotazione getPrenotazione(int id);
 
 	public List<Prenotazione> getPrenotazioni();
@@ -22,4 +20,8 @@ public interface PrenotazioneDAO {
 	public boolean eliminaPrenotazione(Prenotazione p);
 
 	public boolean aggiornaPrenotazione(Prenotazione p);
+
+	public boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata);
+
+	public boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata, int idDaIgnorare);
 }

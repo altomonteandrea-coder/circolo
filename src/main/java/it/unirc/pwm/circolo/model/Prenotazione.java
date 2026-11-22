@@ -11,16 +11,31 @@ public class Prenotazione {
 	private int durata; // 60 o 90 minuti
 	private double prezzo; // il prezzo al momento della prenotazione
 	private Campo campo; // il campo prenotato (padel o tennis)
-	private Giocatore organizzatore;
+	private Giocatore organizzatore; // vuoto se la prenotazione è per un ospite
+	private String nomeOspite; // solo se prenota il gestore per un non registrato
+	private String telefonoOspite;
 
 	public Prenotazione() {
 	}
 
-	@Override
-	public String toString() {
-		return "Prenotazione [id=" + id + ", data=" + data + ", oraInizio=" + oraInizio + ", durata=" + durata
-				+ ", prezzo=" + prezzo + ", campo=" + campo.getNome() + ", organizzatore=" + organizzatore.getEmail()
-				+ "]";
+	// a chi è intestata: il giocatore registrato oppure l'ospite
+	public String intestatario() {
+		if (organizzatore != null)
+			return organizzatore.getNome() + " " + organizzatore.getCognome();
+		return nomeOspite + " (ospite)";
+	}
+
+	// la prenotazione è in conflitto se il campo è chiuso nel suo giorno
+	public boolean inConflitto() {
+		return !campo.apertoIl(data);
+	}
+
+	// il telefono da chiamare: quello del giocatore registrato oppure quello
+	// dell'ospite
+	public String telefonoContatto() {
+		if (organizzatore != null)
+			return organizzatore.getTelefono();
+		return telefonoOspite;
 	}
 
 	public int getId() {
@@ -77,5 +92,21 @@ public class Prenotazione {
 
 	public void setOrganizzatore(Giocatore organizzatore) {
 		this.organizzatore = organizzatore;
+	}
+
+	public String getNomeOspite() {
+		return nomeOspite;
+	}
+
+	public void setNomeOspite(String nomeOspite) {
+		this.nomeOspite = nomeOspite;
+	}
+
+	public String getTelefonoOspite() {
+		return telefonoOspite;
+	}
+
+	public void setTelefonoOspite(String telefonoOspite) {
+		this.telefonoOspite = telefonoOspite;
 	}
 }

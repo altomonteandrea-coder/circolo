@@ -12,6 +12,7 @@
 		<property name="tariffa90" />
 		<property name="motivoChiusura" />
 		<property name="chiusoFino" />
+		<property name="chiusoDal" />
 
 		<joined-subclass name="CampoPadel">
 			<key column="id" />
