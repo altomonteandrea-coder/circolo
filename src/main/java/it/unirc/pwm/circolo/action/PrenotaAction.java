@@ -63,6 +63,11 @@ public class PrenotaAction extends ActionSupport {
 			addActionError("Non puoi prenotare nel passato");
 			return INPUT;
 		}
+		// niente prenotazioni su un campo chiuso
+		if (!campo.apertoIl(giorno)) {
+			addActionError("Il campo è chiuso in quel giorno: " + campo.getMotivoChiusura());
+			return INPUT;
+		}
 
 		// niente sovrapposizioni sullo stesso campo
 		if (!prenotazioneDao.campoLibero(campo, giorno, inizio, durata)) {

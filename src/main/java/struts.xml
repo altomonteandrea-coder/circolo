@@ -92,6 +92,31 @@
 			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
+		<action name="adminCampi"
+			class="it.unirc.pwm.circolo.action.AdminCampiAction">
+			<result>/adminCampi.jsp</result>
+			<result name="login" type="redirectAction">loginForm</result>
+		</action>
+
+		<action name="adminAttivaCampo"
+			class="it.unirc.pwm.circolo.action.AdminAttivaCampoAction">
+			<result type="redirectAction">adminCampi</result>
+			<result name="login" type="redirectAction">loginForm</result>
+		</action>
+
+		<action name="adminChiudiForm"
+			class="it.unirc.pwm.circolo.action.AdminChiudiCampoAction"
+			method="form">
+			<result name="input">/adminChiudiCampo.jsp</result>
+			<result name="login" type="redirectAction">loginForm</result>
+		</action>
+
+		<action name="adminChiudiCampo"
+			class="it.unirc.pwm.circolo.action.AdminChiudiCampoAction">
+			<result type="redirectAction">adminCampi</result>
+			<result name="login" type="redirectAction">loginForm</result>
+		</action>
+
 	</package>
 
 </struts>

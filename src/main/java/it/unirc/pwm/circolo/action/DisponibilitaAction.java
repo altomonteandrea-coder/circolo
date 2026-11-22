@@ -36,6 +36,8 @@ public class DisponibilitaAction extends ActionSupport {
 			for (Campo c : campi) {
 				if (LocalDateTime.of(giorno, t).isBefore(LocalDateTime.now()))
 					f.getStati().add("passato");
+				else if (!c.apertoIl(giorno))
+					f.getStati().add(c.getMotivoChiusura() == null ? "chiuso" : "chiuso: " + c.getMotivoChiusura());
 				else if (dao.campoLibero(c, giorno, t, 30))
 					f.getStati().add("libero");
 				else
