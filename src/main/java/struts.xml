@@ -116,7 +116,14 @@
 			<result type="redirectAction">adminCampi</result>
 			<result name="login" type="redirectAction">loginForm</result>
 		</action>
-
+		<action name="partiteAperte"
+			class="it.unirc.pwm.circolo.action.PartiteAperteAction">
+			<result>/partiteAperte.jsp</result>
+		</action>
+		<action name="partecipa"
+			class="it.unirc.pwm.circolo.action.PartecipaAction">
+			<result type="redirectAction">partiteAperte</result>
+			<result name="login" type="redirectAction">loginForm</result>
+		</action>
 	</package>
-
 </struts>

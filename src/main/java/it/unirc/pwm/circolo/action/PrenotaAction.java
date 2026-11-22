@@ -15,6 +15,7 @@ import it.unirc.pwm.circolo.dao.GiocatoreDAOHibernateImpl;
 import it.unirc.pwm.circolo.dao.PrenotazioneDAO;
 import it.unirc.pwm.circolo.dao.PrenotazioneDAOHibernateImpl;
 import it.unirc.pwm.circolo.model.Campo;
+import it.unirc.pwm.circolo.model.CampoPadel;
 import it.unirc.pwm.circolo.model.Giocatore;
 import it.unirc.pwm.circolo.model.Prenotazione;
 
@@ -29,6 +30,7 @@ public class PrenotaAction extends ActionSupport {
 	private int idGiocatore; // solo per l'admin (0 = ospite)
 	private String nomeOspite;
 	private String telefonoOspite;
+	private int postiLiberi; // 0 = al completo, 1-3 = partita aperta (solo padel)
 
 	// valori che servono alle JSP
 	private List<Campo> campi;
@@ -52,6 +54,7 @@ public class PrenotaAction extends ActionSupport {
 					idGiocatore = p.getOrganizzatore().getId();
 				nomeOspite = p.getNomeOspite();
 				telefonoOspite = p.getTelefonoOspite();
+				postiLiberi = p.getPostiLiberi();
 			} else {
 				id = 0; // PROPRIA: non è sua, si apre un form vuoto
 			}
@@ -139,6 +142,12 @@ public class PrenotaAction extends ActionSupport {
 			prenotazione.setPrezzo(campo.getTariffa60());
 		else
 			prenotazione.setPrezzo(campo.getTariffa90());
+
+		// partita aperta: solo per il padel, sul tennis si ignora
+		if (campo instanceof CampoPadel)
+			prenotazione.setPostiLiberi(postiLiberi);
+		else
+			prenotazione.setPostiLiberi(0);
 
 		if (modifica)
 			prenotazioneDao.aggiornaPrenotazione(prenotazione);
@@ -252,5 +261,13 @@ public class PrenotaAction extends ActionSupport {
 
 	public void setTelefonoOspite(String telefonoOspite) {
 		this.telefonoOspite = telefonoOspite;
+	}
+
+	public int getPostiLiberi() {
+		return postiLiberi;
+	}
+
+	public void setPostiLiberi(int postiLiberi) {
+		this.postiLiberi = postiLiberi;
 	}
 }

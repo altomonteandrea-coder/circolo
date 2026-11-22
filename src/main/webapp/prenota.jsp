@@ -25,6 +25,8 @@
 		<s:select name="ora" label="Ora di inizio" list="orari" />
 		<s:select name="durata" label="Durata"
 			list="#{'60':'60 minuti', '90':'90 minuti'}" />
+		<s:select name="postiLiberi" label="Giocatori (solo padel)"
+			list="#{'0':'Siamo al completo', '1':'Manca 1 giocatore (partita aperta)', '2':'Mancano 2 giocatori (partita aperta)', '3':'Mancano 3 giocatori (partita aperta)'}" />
 		<s:submit value="Prenota" />
 	</s:form>
 

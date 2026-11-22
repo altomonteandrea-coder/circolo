@@ -2,6 +2,8 @@ package it.unirc.pwm.circolo.model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Set;
+import java.util.HashSet;
 
 public class Prenotazione {
 
@@ -14,6 +16,8 @@ public class Prenotazione {
 	private Giocatore organizzatore; // vuoto se la prenotazione è per un ospite
 	private String nomeOspite; // solo se prenota il gestore per un non registrato
 	private String telefonoOspite;
+	private int postiLiberi = 0;
+	private Set<Giocatore> partecipanti = new HashSet<>();
 
 	public Prenotazione() {
 	}
@@ -108,5 +112,21 @@ public class Prenotazione {
 
 	public void setTelefonoOspite(String telefonoOspite) {
 		this.telefonoOspite = telefonoOspite;
+	}
+
+	public int getPostiLiberi() {
+		return postiLiberi;
+	}
+
+	public void setPostiLiberi(int postiLiberi) {
+		this.postiLiberi = postiLiberi;
+	}
+
+	public Set<Giocatore> getPartecipanti() {
+		return partecipanti;
+	}
+
+	public void setPartecipanti(Set<Giocatore> partecipanti) {
+		this.partecipanti = partecipanti;
 	}
 }

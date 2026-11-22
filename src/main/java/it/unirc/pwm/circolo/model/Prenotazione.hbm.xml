@@ -17,5 +17,11 @@
 			column="organizzatore_id" lazy="false" />
 		<property name="nomeOspite" />
 		<property name="telefonoOspite" />
+		<property name="postiLiberi" />
+
+		<set name="partecipanti" table="Partecipazione" lazy="false">
+			<key column="prenotazione_id" />
+			<many-to-many class="Giocatore" column="giocatore_id" />
+		</set>
 	</class>
 </hibernate-mapping>

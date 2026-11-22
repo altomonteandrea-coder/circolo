@@ -65,6 +65,19 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 	}
 
 	@Override
+	public List<Prenotazione> getPartiteAperte() {
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		try {
+			return session
+					.createQuery("from Prenotazione where postiLiberi > 0 and data >= :oggi order by data, oraInizio",
+							Prenotazione.class)
+					.setParameter("oggi", LocalDate.now()).list();
+		} finally {
+			session.close();
+		}
+	}
+
+	@Override
 	public boolean eliminaPrenotazione(Prenotazione p) {
 		Session session = HibernateUtil.getSessionFactory().openSession();
 		Transaction tx = null;

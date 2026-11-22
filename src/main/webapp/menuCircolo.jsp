@@ -2,7 +2,8 @@
 <%@ taglib prefix="s" uri="/struts-tags"%>
 <p>
 	<a href="campi.action">Campi e prezzi</a> | <a
-		href="disponibilita.action">Disponibilità</a> |
+		href="disponibilita.action">Disponibilità</a> | <a
+		href="partiteAperte.action">Partite aperte padel</a> |
 	<s:if test="#session.giocatore != null">
 		<a href="prenotaForm.action">Prenota</a> |
 		<a href="miePrenotazioni.action">Le mie prenotazioni</a> |

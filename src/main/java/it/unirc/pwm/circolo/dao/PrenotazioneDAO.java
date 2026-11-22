@@ -17,6 +17,8 @@ public interface PrenotazioneDAO {
 
 	public List<Prenotazione> getPrenotazioniDi(Giocatore g);
 
+	public List<Prenotazione> getPartiteAperte();
+
 	public boolean eliminaPrenotazione(Prenotazione p);
 
 	public boolean aggiornaPrenotazione(Prenotazione p);
