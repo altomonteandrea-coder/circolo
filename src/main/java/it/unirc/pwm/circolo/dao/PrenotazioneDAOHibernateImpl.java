@@ -1,7 +1,9 @@
 package it.unirc.pwm.circolo.dao;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.hibernate.Session;
@@ -64,14 +66,52 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 		}
 	}
 
+	// le partite a cui un giocatore partecipa (relazione N:M, attraverso la tabella
+	// partecipazione)
+	@Override
+	public List<Prenotazione> getPartecipazioniDi(Giocatore g) {
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		try {
+			return session.createQuery(
+					"select p from Prenotazione p join p.partecipanti g where g.id = :id order by p.data, p.oraInizio",
+					Prenotazione.class).setParameter("id", g.getId()).list();
+		} finally {
+			session.close();
+		}
+	}
+
+	// la prima partita non ancora iniziata, tra quelle che organizza e quelle a cui
+	// partecipa
+	@Override
+	public Prenotazione getProssimaPartita(Giocatore g) {
+		List<Prenotazione> tutte = new ArrayList<>(getPrenotazioniDi(g));
+		tutte.addAll(getPartecipazioniDi(g));
+
+		Prenotazione prossima = null;
+		for (Prenotazione p : tutte) {
+			if (p.giaIniziata())
+				continue;
+			if (prossima == null || inizio(p).isBefore(inizio(prossima)))
+				prossima = p;
+		}
+		return prossima;
+	}
+
+	private LocalDateTime inizio(Prenotazione p) {
+		return LocalDateTime.of(p.getData(), p.getOraInizio());
+	}
+
 	@Override
 	public List<Prenotazione> getPartiteAperte() {
 		Session session = HibernateUtil.getSessionFactory().openSession();
 		try {
-			return session
+			List<Prenotazione> lista = session
 					.createQuery("from Prenotazione where postiLiberi > 0 and data >= :oggi order by data, oraInizio",
 							Prenotazione.class)
 					.setParameter("oggi", LocalDate.now()).list();
+			// tolgo le partite di oggi già iniziate
+			lista.removeIf(p -> p.giaIniziata());
+			return lista;
 		} finally {
 			session.close();
 		}
@@ -88,6 +128,10 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 				tx.rollback();
 				return false;
 			}
+			// se fa parte di una serie, la tolgo prima dalla serie,
+			// altrimenti il cascade della serie la rimetterebbe a posto
+			if (daEliminare.getSerie() != null)
+				daEliminare.getSerie().getPrenotazioni().remove(daEliminare);
 			session.remove(daEliminare);
 			tx.commit();
 			return true;

@@ -1,10 +1,12 @@
 package it.unirc.pwm.circolo.action;
 
+import java.util.Map;
+
 import org.apache.struts2.ActionContext;
 import org.apache.struts2.ActionSupport;
 
 import it.unirc.pwm.circolo.dao.PersonaDAO;
-import it.unirc.pwm.circolo.dao.PersonaDAOHibernateImpl;
+import it.unirc.pwm.circolo.dao.PersonaDAOFactory;
 import it.unirc.pwm.circolo.model.Amministratore;
 import it.unirc.pwm.circolo.model.Persona;
 
@@ -15,7 +17,7 @@ public class LoginAction extends ActionSupport {
 
 	@Override
 	public String execute() {
-		PersonaDAO dao = new PersonaDAOHibernateImpl();
+		PersonaDAO dao = PersonaDAOFactory.getDAO();
 		Persona p = dao.getPersonaByEmail(email);
 
 		if (p == null || !p.getPassword().equals(password)) {
@@ -23,12 +25,13 @@ public class LoginAction extends ActionSupport {
 			return INPUT;
 		}
 
+		Map<String, Object> sessione = ActionContext.getContext().getSession();
 		if (p instanceof Amministratore) {
-			ActionContext.getContext().getSession().put("admin", p);
+			sessione.put("admin", p);
 			return "admin";
 		}
 
-		ActionContext.getContext().getSession().put("giocatore", p);
+		sessione.put("giocatore", p);
 		return SUCCESS;
 	}
 

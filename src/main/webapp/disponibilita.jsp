@@ -8,7 +8,7 @@
 	<%@ include file="menuCircolo.jsp"%>
 	<h1>
 		Disponibilità del
-		<s:property value="data" />
+		<s:property value="dataItaliana" />
 	</h1>
 
 	<s:form action="disponibilita">

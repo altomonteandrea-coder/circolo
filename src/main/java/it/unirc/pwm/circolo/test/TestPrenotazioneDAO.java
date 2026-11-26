@@ -15,7 +15,7 @@ public class TestPrenotazioneDAO {
 
 	public static void main(String[] args) {
 		CampoDAO campoDao = new CampoDAOHibernateImpl();
-		PrenotazioneDAO prenotazioneDao = new PrenotazioneDAOHibernateImpl();
+		PrenotazioneDAO prenotazioneDao = PrenotazioneDAOFactory.getDAO();
 
 		// 1. le prenotazioni che ci sono già
 		System.out.println("Prenotazioni:");

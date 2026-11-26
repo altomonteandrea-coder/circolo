@@ -16,7 +16,11 @@
 
 		<mapping resource="it/unirc/pwm/circolo/model/Campo.hbm.xml" />
 		<mapping resource="it/unirc/pwm/circolo/model/Persona.hbm.xml" />
-		<mapping resource="it/unirc/pwm/circolo/model/Prenotazione.hbm.xml" />
+		<mapping
+			resource="it/unirc/pwm/circolo/model/Prenotazione.hbm.xml" />
+		<mapping resource="it/unirc/pwm/circolo/model/Serie.hbm.xml" />
+		<mapping
+			resource="it/unirc/pwm/circolo/model/Risultato.hbm.xml" />
 	</session-factory>
-	
+
 </hibernate-configuration>

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping
+	package="it.unirc.pwm.circolo.model">
+	<class name="Risultato">
+		<id name="id">
+			<!-- l'id non è generato: è preso dalla prenotazione collegata -->
+			<generator class="foreign">
+				<param name="property">prenotazione</param>
+			</generator>
+		</id>
+		<property name="punteggio" not-null="true" />
+		<property name="dataInserimento" />
+
+		<!-- constrained="true": un risultato esiste solo se esiste la sua prenotazione -->
+		<one-to-one name="prenotazione" constrained="true" />
+	</class>
+</hibernate-mapping>

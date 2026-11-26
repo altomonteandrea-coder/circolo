@@ -15,9 +15,12 @@
 			not-null="true" lazy="false" />
 		<many-to-one name="organizzatore"
 			column="organizzatore_id" lazy="false" />
+		<many-to-one name="serie" column="serie_id" lazy="false" />
 		<property name="nomeOspite" />
 		<property name="telefonoOspite" />
 		<property name="postiLiberi" />
+		<property name="ospitiPartita" />
+		<one-to-one name="risultato" cascade="all" />
 
 		<set name="partecipanti" table="Partecipazione" lazy="false">
 			<key column="prenotazione_id" />

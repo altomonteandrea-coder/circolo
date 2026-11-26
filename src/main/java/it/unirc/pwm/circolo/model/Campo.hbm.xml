@@ -10,9 +10,14 @@
 		<property name="attivo" />
 		<property name="tariffa60" />
 		<property name="tariffa90" />
-		<property name="motivoChiusura" />
-		<property name="chiusoFino" />
-		<property name="chiusoDal" />
+
+		<!-- component: la chiusura non ha una tabella sua, usa tre colonne della 
+			tabella Campo -->
+		<component name="chiusura" class="Chiusura">
+			<property name="motivo" column="motivoChiusura" />
+			<property name="dal" column="chiusoDal" />
+			<property name="fino" column="chiusoFino" />
+		</component>
 
 		<joined-subclass name="CampoPadel">
 			<key column="id" />

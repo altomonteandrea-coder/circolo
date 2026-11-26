@@ -9,9 +9,7 @@ public abstract class Campo {
 	private boolean attivo;
 	private double tariffa60;
 	private double tariffa90;
-	private String motivoChiusura; // es. "manutenzione ordinaria"
-	private LocalDate chiusoDal; // facoltativa: prima di questa data il campo è ancora aperto
-	private LocalDate chiusoFino; // facoltativa: dopo questa data il campo si riapre da solo
+	private Chiusura chiusura; // component: motivo, dal, fino (vuota se il campo non è mai stato chiuso)
 
 	public Campo() {
 	}
@@ -20,11 +18,23 @@ public abstract class Campo {
 	public boolean apertoIl(LocalDate giorno) {
 		if (attivo)
 			return true;
-		if (chiusoDal != null && giorno.isBefore(chiusoDal))
-			return true; // la chiusura non è ancora cominciata
-		if (chiusoFino != null && giorno.isAfter(chiusoFino))
-			return true; // la chiusura è già finita
-		return false; // il giorno è dentro il periodo di chiusura
+		if (chiusura == null)
+			return false; // chiuso, senza date: chiuso sempre
+		return !chiusura.comprende(giorno); // aperto se il giorno è fuori dal periodo di chiusura
+	}
+
+	// metodi di comodità per le JSP e le action che leggono la chiusura:
+	// così le pagine possono continuare a scrivere campo.motivoChiusura
+	public String getMotivoChiusura() {
+		return chiusura == null ? null : chiusura.getMotivo();
+	}
+
+	public LocalDate getChiusoDal() {
+		return chiusura == null ? null : chiusura.getDal();
+	}
+
+	public LocalDate getChiusoFino() {
+		return chiusura == null ? null : chiusura.getFino();
 	}
 
 	public int getId() {
@@ -67,28 +77,12 @@ public abstract class Campo {
 		this.tariffa90 = tariffa90;
 	}
 
-	public String getMotivoChiusura() {
-		return motivoChiusura;
+	public Chiusura getChiusura() {
+		return chiusura;
 	}
 
-	public void setMotivoChiusura(String motivoChiusura) {
-		this.motivoChiusura = motivoChiusura;
-	}
-
-	public LocalDate getChiusoDal() {
-		return chiusoDal;
-	}
-
-	public void setChiusoDal(LocalDate chiusoDal) {
-		this.chiusoDal = chiusoDal;
-	}
-
-	public LocalDate getChiusoFino() {
-		return chiusoFino;
-	}
-
-	public void setChiusoFino(LocalDate chiusoFino) {
-		this.chiusoFino = chiusoFino;
+	public void setChiusura(Chiusura chiusura) {
+		this.chiusura = chiusura;
 	}
 
 	@Override

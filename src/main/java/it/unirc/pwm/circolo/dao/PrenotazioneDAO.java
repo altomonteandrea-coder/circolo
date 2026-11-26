@@ -9,21 +9,26 @@ import it.unirc.pwm.circolo.model.Giocatore;
 import it.unirc.pwm.circolo.model.Prenotazione;
 
 public interface PrenotazioneDAO {
-	public boolean salvaPrenotazione(Prenotazione p);
 
-	public Prenotazione getPrenotazione(int id);
+	boolean salvaPrenotazione(Prenotazione p);
 
-	public List<Prenotazione> getPrenotazioni();
+	Prenotazione getPrenotazione(int id);
 
-	public List<Prenotazione> getPrenotazioniDi(Giocatore g);
+	List<Prenotazione> getPrenotazioni();
 
-	public List<Prenotazione> getPartiteAperte();
+	List<Prenotazione> getPrenotazioniDi(Giocatore g);
 
-	public boolean eliminaPrenotazione(Prenotazione p);
+	List<Prenotazione> getPartecipazioniDi(Giocatore g);
 
-	public boolean aggiornaPrenotazione(Prenotazione p);
+	Prenotazione getProssimaPartita(Giocatore g);
 
-	public boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata);
+	List<Prenotazione> getPartiteAperte();
 
-	public boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata, int idDaIgnorare);
+	boolean eliminaPrenotazione(Prenotazione p);
+
+	boolean aggiornaPrenotazione(Prenotazione p);
+
+	boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata);
+
+	boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata, int idDaIgnorare);
 }

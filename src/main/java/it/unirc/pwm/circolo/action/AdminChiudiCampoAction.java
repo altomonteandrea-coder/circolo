@@ -6,14 +6,15 @@ import org.apache.struts2.ActionContext;
 import org.apache.struts2.ActionSupport;
 
 import it.unirc.pwm.circolo.dao.CampoDAO;
-import it.unirc.pwm.circolo.dao.CampoDAOHibernateImpl;
+import it.unirc.pwm.circolo.dao.CampoDAOFactory;
 import it.unirc.pwm.circolo.model.Campo;
+import it.unirc.pwm.circolo.model.Chiusura;
 
 public class AdminChiudiCampoAction extends ActionSupport {
 
 	private int id;
 	private String motivo;
-	private String dal; // NUOVO: es. "2026-12-01"; può restare vuota (= da subito)
+	private String dal; // es. "2026-12-01"; può restare vuota (= da subito)
 	private String fino; // es. "2026-12-05"; può restare vuota (= finché non si riapre)
 	private Campo campo;
 
@@ -21,7 +22,7 @@ public class AdminChiudiCampoAction extends ActionSupport {
 	public String form() {
 		if (ActionContext.getContext().getSession().get("admin") == null)
 			return LOGIN;
-		campo = new CampoDAOHibernateImpl().getCampo(id);
+		campo = CampoDAOFactory.getDAO().getCampo(id);
 		return INPUT;
 	}
 
@@ -31,12 +32,17 @@ public class AdminChiudiCampoAction extends ActionSupport {
 		if (ActionContext.getContext().getSession().get("admin") == null)
 			return LOGIN;
 
-		CampoDAO dao = new CampoDAOHibernateImpl();
+		CampoDAO dao = CampoDAOFactory.getDAO();
 		campo = dao.getCampo(id);
+
+		// creo la chiusura con i dati del form e la assegno al campo
+		Chiusura chiusura = new Chiusura();
+		chiusura.setMotivo(motivo);
+		chiusura.setDal(dataOppureNull(dal));
+		chiusura.setFino(dataOppureNull(fino));
+
 		campo.setAttivo(false);
-		campo.setMotivoChiusura(motivo);
-		campo.setChiusoDal(dataOppureNull(dal));
-		campo.setChiusoFino(dataOppureNull(fino));
+		campo.setChiusura(chiusura);
 		dao.aggiornaCampo(campo);
 		return SUCCESS;
 	}

@@ -5,7 +5,7 @@ import java.util.List;
 import org.apache.struts2.ActionContext;
 import org.apache.struts2.ActionSupport;
 
-import it.unirc.pwm.circolo.dao.PrenotazioneDAOHibernateImpl;
+import it.unirc.pwm.circolo.dao.PrenotazioneDAOFactory;
 import it.unirc.pwm.circolo.model.Prenotazione;
 
 public class AdminPrenotazioniAction extends ActionSupport {
@@ -17,7 +17,7 @@ public class AdminPrenotazioniAction extends ActionSupport {
 		if (ActionContext.getContext().getSession().get("admin") == null)
 			return LOGIN;
 
-		prenotazioni = new PrenotazioneDAOHibernateImpl().getPrenotazioni();
+		prenotazioni = PrenotazioneDAOFactory.getDAO().getPrenotazioni();
 		return SUCCESS;
 	}
 

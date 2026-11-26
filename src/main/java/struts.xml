@@ -15,6 +15,24 @@
 
 	<package name="default" namespace="/" extends="struts-default">
 
+		<!-- il portiere per le pagine riservate -->
+		<interceptors>
+			<interceptor name="authenticationInterceptor"
+				class="it.unirc.pwm.circolo.util.AuthenticationInterceptor" />
+			<interceptor-stack name="secureStack">
+				<interceptor-ref name="authenticationInterceptor" />
+				<interceptor-ref name="defaultStack" />
+			</interceptor-stack>
+		</interceptors>
+
+		<!-- se il portiere (o un'action) risponde "login", si va alla pagina di 
+			login -->
+		<global-results>
+			<result name="login" type="redirectAction">loginForm</result>
+		</global-results>
+
+		<!-- ===== PAGINE PUBBLICHE: nessun portiere ===== -->
+
 		<!-- Campi e disponibilità -->
 		<action name="campi"
 			class="it.unirc.pwm.circolo.action.CampiAction">
@@ -26,6 +44,11 @@
 			<result>/disponibilita.jsp</result>
 		</action>
 
+		<action name="partiteAperte"
+			class="it.unirc.pwm.circolo.action.PartiteAperteAction">
+			<result>/partiteAperte.jsp</result>
+		</action>
+
 		<!-- Login, logout e registrazione -->
 		<action name="loginForm">
 			<result>/login.jsp</result>
@@ -34,7 +57,7 @@
 		<action name="login"
 			class="it.unirc.pwm.circolo.action.LoginAction">
 			<result name="input">/login.jsp</result>
-			<result name="success" type="redirectAction">disponibilita</result>
+			<result name="success" type="redirectAction">home</result>
 			<result name="admin" type="redirectAction">adminPrenotazioni</result>
 		</action>
 
@@ -50,80 +73,137 @@
 		<action name="registrazione"
 			class="it.unirc.pwm.circolo.action.RegistrazioneAction">
 			<result name="input">/registrazione.jsp</result>
-			<result name="success" type="redirectAction">disponibilita</result>
+			<result name="success" type="redirectAction">home</result>
+		</action>
+
+		<!-- ===== PAGINE RISERVATE: con il portiere (secureStack) ===== -->
+
+		<!-- Home del giocatore: benvenuto e prossima partita -->
+		<action name="home"
+			class="it.unirc.pwm.circolo.action.HomeAction">
+			<interceptor-ref name="secureStack" />
+			<result>/home.jsp</result>
+			<result name="admin" type="redirectAction">adminPrenotazioni</result>
 		</action>
 
 		<!-- Giocatore: prenotazioni -->
 		<action name="prenotaForm"
 			class="it.unirc.pwm.circolo.action.PrenotaAction" method="form">
+			<interceptor-ref name="secureStack" />
 			<result name="input">/prenota.jsp</result>
-			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
 		<action name="prenota"
 			class="it.unirc.pwm.circolo.action.PrenotaAction">
+			<interceptor-ref name="secureStack" />
 			<result name="input">/prenota.jsp</result>
 			<result name="success">/prenotazioneOk.jsp</result>
-			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
 		<action name="miePrenotazioni"
 			class="it.unirc.pwm.circolo.action.MiePrenotazioniAction">
+			<interceptor-ref name="secureStack" />
 			<result>/miePrenotazioni.jsp</result>
-			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
 		<action name="disdici"
 			class="it.unirc.pwm.circolo.action.DisdiciAction">
+			<interceptor-ref name="secureStack" />
 			<result type="redirectAction">miePrenotazioni</result>
-			<result name="login" type="redirectAction">loginForm</result>
+		</action>
+
+		<action name="disdiciSerie"
+			class="it.unirc.pwm.circolo.action.DisdiciSerieAction">
+			<interceptor-ref name="secureStack" />
+			<result type="redirectAction">miePrenotazioni</result>
+			<result name="admin" type="redirectAction">adminPrenotazioni</result>
+		</action>
+
+		<action name="partecipa"
+			class="it.unirc.pwm.circolo.action.PartecipaAction">
+			<interceptor-ref name="secureStack" />
+			<result type="redirectAction">partiteAperte</result>
 		</action>
 
 		<!-- Amministratore -->
 		<action name="adminPrenotazioni"
 			class="it.unirc.pwm.circolo.action.AdminPrenotazioniAction">
+			<interceptor-ref name="secureStack" />
 			<result>/adminPrenotazioni.jsp</result>
-			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
 		<action name="adminElimina"
 			class="it.unirc.pwm.circolo.action.AdminEliminaAction">
+			<interceptor-ref name="secureStack" />
 			<result type="redirectAction">adminPrenotazioni</result>
-			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
 		<action name="adminCampi"
 			class="it.unirc.pwm.circolo.action.AdminCampiAction">
+			<interceptor-ref name="secureStack" />
 			<result>/adminCampi.jsp</result>
-			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
 		<action name="adminAttivaCampo"
 			class="it.unirc.pwm.circolo.action.AdminAttivaCampoAction">
+			<interceptor-ref name="secureStack" />
 			<result type="redirectAction">adminCampi</result>
-			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
 		<action name="adminChiudiForm"
 			class="it.unirc.pwm.circolo.action.AdminChiudiCampoAction"
 			method="form">
+			<interceptor-ref name="secureStack" />
 			<result name="input">/adminChiudiCampo.jsp</result>
-			<result name="login" type="redirectAction">loginForm</result>
 		</action>
 
 		<action name="adminChiudiCampo"
 			class="it.unirc.pwm.circolo.action.AdminChiudiCampoAction">
+			<interceptor-ref name="secureStack" />
 			<result type="redirectAction">adminCampi</result>
-			<result name="login" type="redirectAction">loginForm</result>
 		</action>
+
+		<!-- Risultato della partita (one-to-one) -->
+		<action name="risultatoForm"
+			class="it.unirc.pwm.circolo.action.RisultatoAction" method="form">
+			<interceptor-ref name="secureStack" />
+			<result name="input">/risultato.jsp</result>
+			<result type="redirectAction">miePrenotazioni</result>
+			<result name="admin" type="redirectAction">adminPrenotazioni</result>
+		</action>
+
+		<action name="risultato"
+			class="it.unirc.pwm.circolo.action.RisultatoAction">
+			<interceptor-ref name="secureStack" />
+			<result name="input">/risultato.jsp</result>
+			<result type="redirectAction">miePrenotazioni</result>
+			<result name="admin" type="redirectAction">adminPrenotazioni</result>
+		</action>
+
+	</package>
+
+	<!-- ===== DATI PER L'APP ANDROID, in formato JSON ===== -->
+	<package name="json" namespace="/json" extends="json-default">
+
 		<action name="partiteAperte"
-			class="it.unirc.pwm.circolo.action.PartiteAperteAction">
-			<result>/partiteAperte.jsp</result>
+			class="it.unirc.pwm.circolo.json.PartiteAperteJsonAction">
+			<result type="json" />
 		</action>
+
+		<action name="login"
+			class="it.unirc.pwm.circolo.json.LoginJsonAction">
+			<result type="json" />
+		</action>
+
 		<action name="partecipa"
-			class="it.unirc.pwm.circolo.action.PartecipaAction">
-			<result type="redirectAction">partiteAperte</result>
-			<result name="login" type="redirectAction">loginForm</result>
+			class="it.unirc.pwm.circolo.json.PartecipaJsonAction">
+			<result type="json" />
 		</action>
+
+		<action name="miePartite"
+			class="it.unirc.pwm.circolo.json.MiePartiteJsonAction">
+			<result type="json" />
+		</action>
+
 	</package>
 </struts>

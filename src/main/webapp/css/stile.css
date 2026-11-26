@@ -1,0 +1,235 @@
+/* ---------- base ---------- */
+body {
+	font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+	margin: 0;
+	background: #eef3ee;
+	color: #263238;
+}
+
+/* contenuto: una colonna centrata larga al massimo 1000px */
+body>h1, body>h2, body>p, body>div, body>table, body>form, body>ul {
+	max-width: 1000px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+h1 {
+	color: #1b5e20;
+	margin-top: 28px;
+}
+
+h2 {
+	color: #2e7d32;
+}
+
+a {
+	color: #1b5e20;
+}
+
+/* ---------- barra del menù ---------- */
+div.barra {
+	max-width: none; /* la barra verde va a tutta larghezza... */
+	background: #1b5e20;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+nav.menu {
+	max-width: 1000px;
+	/* ...ma le voci stanno nella colonna del contenuto */
+	margin: 0 auto;
+	padding: 12px 0;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+nav.menu a {
+	color: white;
+	text-decoration: none;
+	font-weight: 600;
+	padding: 6px 10px;
+	border-radius: 4px;
+}
+
+nav.menu a:hover {
+	background: #2e7d32;
+}
+
+nav.menu a.destra {
+	margin-left: auto; /* spinge questa voce (e le successive) a destra */
+	border: 1px solid #a5d6a7;
+}
+
+/* ---------- tabelle ---------- */
+table {
+	border-collapse: collapse;
+	background: white;
+	margin-top: 12px;
+	margin-bottom: 12px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* le tabelle occupano tutta la colonna del contenuto, allineate al titolo */
+body>table {
+	width: 100%;
+}
+
+th, td {
+	border: 1px solid #dfe8df;
+	padding: 8px 12px;
+	text-align: left;
+}
+
+th {
+	background: #2e7d32;
+	color: white;
+}
+
+tr:nth-child(even) td {
+	background: #f4f9f4;
+}
+
+/* ---------- form e bottoni ---------- */
+input[type="text"], input[type="password"], input[type="email"], input[type="date"],
+	input[type="time"], select {
+	padding: 6px;
+	border: 1px solid #b0bec5;
+	border-radius: 4px;
+}
+
+input[type="submit"] {
+	background: #2e7d32;
+	color: white;
+	border: none;
+	padding: 8px 16px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+input[type="submit"]:hover {
+	background: #1b5e20;
+}
+
+/* bottone secondario usato come link (es. nel promemoria) */
+a.bottone {
+	display: inline-block;
+	margin-top: 8px;
+	padding: 6px 14px;
+	border: 2px solid #2e7d32;
+	border-radius: 6px;
+	background: white;
+	color: #2e7d32;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+a.bottone:hover {
+	background: #2e7d32;
+	color: white;
+}
+
+/* ---------- messaggi ---------- */
+.errorMessage {
+	color: #c62828;
+}
+
+.avviso {
+	background: #fff8e1;
+	border-left: 5px solid #f9a825;
+	padding: 14px 18px;
+	border-radius: 6px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.avviso p {
+	margin: 4px 0;
+}
+
+/* promemoria: icona a sinistra, testo a destra */
+.promemoria {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+}
+
+.icona {
+	font-size: 30px;
+	line-height: 1;
+}
+
+/* ---------- home: le tre card ---------- */
+div.azioni {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+a.card {
+	flex: 1; /* le card si dividono tutta la larghezza */
+	min-width: 220px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 20px;
+	background: white;
+	border: 1px solid #cfdccf;
+	border-radius: 10px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+	text-decoration: none;
+	color: #263238;
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+
+a.card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+	border-color: #2e7d32;
+}
+
+a.card .titolo {
+	font-size: 18px;
+	font-weight: 700;
+}
+
+a.card .descrizione {
+	font-size: 14px;
+	color: #546e7a;
+}
+
+/* la prima card è l'azione principale */
+a.card.principale {
+	background: #2e7d32;
+	border-color: #2e7d32;
+	color: white;
+}
+
+a.card.principale .descrizione {
+	color: #e8f5e9;
+}
+
+/* ---------- schermi più stretti ---------- */
+
+/* più stretti della colonna (portatili piccoli, tablet): margine ai lati */
+@media ( max-width : 1040px) {
+	body>h1, body>h2, body>p, body>div, body>table, body>form, body>ul {
+		margin-left: 16px;
+		margin-right: 16px;
+	}
+	div.barra {
+		margin: 0; /* la barra resta a tutta larghezza */
+	}
+	nav.menu {
+		padding: 12px 16px;
+	}
+}
+
+/* telefono: le tabelle scorrono in orizzontale */
+@media ( max-width : 700px) {
+	table {
+		display: block;
+		overflow-x: auto;
+		white-space: nowrap;
+	}
+}

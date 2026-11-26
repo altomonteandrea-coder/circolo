@@ -10,6 +10,8 @@ import it.unirc.pwm.circolo.model.Giocatore;
 public class RegistrazioneAction extends ActionSupport {
 
 	// valori che arrivano dal form
+	// (i campi obbligatori, l'email valida e la password lunga almeno 6 caratteri
+	// li controlla RegistrazioneAction-validation.xml, prima di execute)
 	private String nome;
 	private String cognome;
 	private String email;
@@ -18,20 +20,14 @@ public class RegistrazioneAction extends ActionSupport {
 
 	@Override
 	public String execute() {
-		// 1. campi obbligatori
-		if (vuoto(nome) || vuoto(cognome) || vuoto(email) || vuoto(password)) {
-			addActionError("Nome, cognome, email e password sono obbligatori");
-			return INPUT;
-		}
-
-		// 2. email già registrata
+		// 1. email già registrata: questo controllo resta qui, perché serve il database
 		GiocatoreDAO dao = new GiocatoreDAOHibernateImpl();
 		if (dao.getGiocatoreByEmail(email) != null) {
-			addActionError("Esiste già un giocatore con questa email");
+			addActionError(getText("errore.emailUsata"));
 			return INPUT;
 		}
 
-		// 3. creo e salvo il giocatore
+		// 2. creo e salvo il giocatore
 		Giocatore g = new Giocatore();
 		g.setNome(nome);
 		g.setCognome(cognome);
@@ -41,13 +37,9 @@ public class RegistrazioneAction extends ActionSupport {
 		g.setAttivo(true);
 		dao.salvaGiocatore(g);
 
-		// 4. lo considero già entrato
+		// 3. lo considero già entrato
 		ActionContext.getContext().getSession().put("giocatore", g);
 		return SUCCESS;
-	}
-
-	private boolean vuoto(String s) {
-		return s == null || s.isEmpty();
 	}
 
 	// getter e setter: i setter li usa il form, i getter servono a ricompilarlo

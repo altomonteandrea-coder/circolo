@@ -1,11 +1,15 @@
 package it.unirc.pwm.circolo.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.Set;
+import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
+import java.util.Set;
 
 public class Prenotazione {
+
+	private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 	private int id;
 	private LocalDate data;
@@ -16,22 +20,22 @@ public class Prenotazione {
 	private Giocatore organizzatore; // vuoto se la prenotazione è per un ospite
 	private String nomeOspite; // solo se prenota il gestore per un non registrato
 	private String telefonoOspite;
-	private int postiLiberi = 0;
-	private Set<Giocatore> partecipanti = new HashSet<>();
+	private int postiLiberi = 0; // > 0 se è una partita aperta
+	private Set<Giocatore> partecipanti = new HashSet<>(); // chi si è unito alla partita aperta
+	private String ospitiPartita; // nomi degli ospiti aggiunti, es. "Mario, Luca"
+	private Serie serie; // vuota per le prenotazioni normali
+	private Risultato risultato; // vuoto finché la partita non ha un risultato
 
 	public Prenotazione() {
 	}
+
+	// ---------- logica ----------
 
 	// a chi è intestata: il giocatore registrato oppure l'ospite
 	public String intestatario() {
 		if (organizzatore != null)
 			return organizzatore.getNome() + " " + organizzatore.getCognome();
 		return nomeOspite + " (ospite)";
-	}
-
-	// la prenotazione è in conflitto se il campo è chiuso nel suo giorno
-	public boolean inConflitto() {
-		return !campo.apertoIl(data);
 	}
 
 	// il telefono da chiamare: quello del giocatore registrato oppure quello
@@ -41,6 +45,23 @@ public class Prenotazione {
 			return organizzatore.getTelefono();
 		return telefonoOspite;
 	}
+
+	// la prenotazione è in conflitto se il campo è chiuso nel suo giorno
+	public boolean inConflitto() {
+		return !campo.apertoIl(data);
+	}
+
+	// la partita è già cominciata? (risultato e partite aperte)
+	public boolean giaIniziata() {
+		return LocalDateTime.of(data, oraInizio).isBefore(LocalDateTime.now());
+	}
+
+	// la data come la leggono gli italiani: 12/12/2026
+	public String getDataItaliana() {
+		return data.format(FORMATO_DATA);
+	}
+
+	// ---------- getter e setter ----------
 
 	public int getId() {
 		return id;
@@ -128,5 +149,29 @@ public class Prenotazione {
 
 	public void setPartecipanti(Set<Giocatore> partecipanti) {
 		this.partecipanti = partecipanti;
+	}
+
+	public String getOspitiPartita() {
+		return ospitiPartita;
+	}
+
+	public void setOspitiPartita(String ospitiPartita) {
+		this.ospitiPartita = ospitiPartita;
+	}
+
+	public Serie getSerie() {
+		return serie;
+	}
+
+	public void setSerie(Serie serie) {
+		this.serie = serie;
+	}
+
+	public Risultato getRisultato() {
+		return risultato;
+	}
+
+	public void setRisultato(Risultato risultato) {
+		this.risultato = risultato;
 	}
 }

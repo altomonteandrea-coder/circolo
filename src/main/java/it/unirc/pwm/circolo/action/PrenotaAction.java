@@ -13,11 +13,13 @@ import it.unirc.pwm.circolo.dao.CampoDAO;
 import it.unirc.pwm.circolo.dao.CampoDAOHibernateImpl;
 import it.unirc.pwm.circolo.dao.GiocatoreDAOHibernateImpl;
 import it.unirc.pwm.circolo.dao.PrenotazioneDAO;
-import it.unirc.pwm.circolo.dao.PrenotazioneDAOHibernateImpl;
+import it.unirc.pwm.circolo.dao.PrenotazioneDAOFactory;
+import it.unirc.pwm.circolo.dao.SerieDAOHibernateImpl;
 import it.unirc.pwm.circolo.model.Campo;
 import it.unirc.pwm.circolo.model.CampoPadel;
 import it.unirc.pwm.circolo.model.Giocatore;
 import it.unirc.pwm.circolo.model.Prenotazione;
+import it.unirc.pwm.circolo.model.Serie;
 
 public class PrenotaAction extends ActionSupport {
 
@@ -31,11 +33,13 @@ public class PrenotaAction extends ActionSupport {
 	private String nomeOspite;
 	private String telefonoOspite;
 	private int postiLiberi; // 0 = al completo, 1-3 = partita aperta (solo padel)
+	private int settimane = 1; // NUOVO: 1 = solo questa volta, di più = serie settimanale
 
 	// valori che servono alle JSP
 	private List<Campo> campi;
 	private List<Giocatore> giocatori;
 	private Prenotazione prenotazione;
+	private List<String> saltate = new ArrayList<>(); // NUOVO: date della serie non prenotate
 
 	// 1. mostra il form
 	public String form() {
@@ -44,7 +48,7 @@ public class PrenotaAction extends ActionSupport {
 		caricaMenu();
 
 		if (id > 0) {
-			Prenotazione p = new PrenotazioneDAOHibernateImpl().getPrenotazione(id);
+			Prenotazione p = PrenotazioneDAOFactory.getDAO().getPrenotazione(id);
 			if (puoModificare(p)) { // PROPRIA: admin, oppure prenotazione del giocatore
 				idCampo = p.getCampo().getId();
 				data = p.getData().toString();
@@ -78,7 +82,7 @@ public class PrenotaAction extends ActionSupport {
 		}
 
 		CampoDAO campoDao = new CampoDAOHibernateImpl();
-		PrenotazioneDAO prenotazioneDao = new PrenotazioneDAOHibernateImpl();
+		PrenotazioneDAO prenotazioneDao = PrenotazioneDAOFactory.getDAO();
 
 		// PROPRIA: si modifica solo se è permesso, altrimenti si tratta come nuova
 		Prenotazione esistente = null;
@@ -99,6 +103,17 @@ public class PrenotaAction extends ActionSupport {
 			return INPUT;
 		}
 
+		// l'admin deve scegliere un giocatore oppure scrivere il nome dell'ospite
+		// (spostato qui da sotto, perché serve anche alla serie)
+		if (admin && idGiocatore == 0 && (nomeOspite == null || nomeOspite.isEmpty())) {
+			addActionError("Scegli un giocatore o scrivi il nome dell'ospite");
+			return INPUT;
+		}
+
+		// NUOVO: prenotazione settimanale, solo per le prenotazioni nuove
+		if (settimane > 1 && esistente == null)
+			return prenotaSerie(campo, giorno, inizio, giocatore, admin, prenotazioneDao);
+
 		if (!campo.apertoIl(giorno)) {
 			addActionError("Il campo è chiuso in quel giorno: " + campo.getMotivoChiusura());
 			return INPUT;
@@ -115,45 +130,80 @@ public class PrenotaAction extends ActionSupport {
 		else
 			prenotazione = new Prenotazione();
 
-		// a chi è intestata
-		if (admin) {
-			if (idGiocatore > 0) {
-				prenotazione.setOrganizzatore(new GiocatoreDAOHibernateImpl().getGiocatore(idGiocatore));
-				prenotazione.setNomeOspite(null);
-				prenotazione.setTelefonoOspite(null);
-			} else {
-				if (nomeOspite == null || nomeOspite.isEmpty()) {
-					addActionError("Scegli un giocatore o scrivi il nome dell'ospite");
-					return INPUT;
-				}
-				prenotazione.setOrganizzatore(null);
-				prenotazione.setNomeOspite(nomeOspite);
-				prenotazione.setTelefonoOspite(telefonoOspite);
-			}
-		} else {
-			prenotazione.setOrganizzatore(giocatore);
-		}
-
-		prenotazione.setCampo(campo);
-		prenotazione.setData(giorno);
-		prenotazione.setOraInizio(inizio);
-		prenotazione.setDurata(durata);
-		if (durata == 60)
-			prenotazione.setPrezzo(campo.getTariffa60());
-		else
-			prenotazione.setPrezzo(campo.getTariffa90());
-
-		// partita aperta: solo per il padel, sul tennis si ignora
-		if (campo instanceof CampoPadel)
-			prenotazione.setPostiLiberi(postiLiberi);
-		else
-			prenotazione.setPostiLiberi(0);
+		compila(prenotazione, campo, giorno, inizio, giocatore, admin);
 
 		if (modifica)
 			prenotazioneDao.aggiornaPrenotazione(prenotazione);
 		else
 			prenotazioneDao.salvaPrenotazione(prenotazione);
 		return SUCCESS;
+	}
+
+	// NUOVO: crea una prenotazione per ogni settimana, saltando le date occupate o
+	// chiuse
+	private String prenotaSerie(Campo campo, LocalDate primoGiorno, LocalTime inizio, Giocatore giocatore,
+			boolean admin, PrenotazioneDAO prenotazioneDao) {
+		Serie serie = new Serie();
+
+		for (int i = 0; i < settimane; i++) {
+			LocalDate giorno = primoGiorno.plusWeeks(i);
+
+			if (!campo.apertoIl(giorno) || !prenotazioneDao.campoLibero(campo, giorno, inizio, durata)) {
+				saltate.add(giorno.toString()); // questa settimana no
+				continue;
+			}
+
+			Prenotazione p = new Prenotazione();
+			compila(p, campo, giorno, inizio, giocatore, admin);
+			p.setPostiLiberi(0); // una serie nasce sempre al completo
+			serie.aggiungi(p);
+
+			if (prenotazione == null)
+				prenotazione = p; // la prima, da mostrare nella pagina di conferma
+		}
+
+		if (serie.getPrenotazioni().isEmpty()) {
+			addActionError("Nessuna settimana disponibile: il campo è occupato o chiuso in tutte le date");
+			return INPUT;
+		}
+
+		new SerieDAOHibernateImpl().salvaSerie(serie); // il cascade salva tutte le prenotazioni
+		return SUCCESS;
+	}
+
+	// NUOVO: riempie una prenotazione con i dati del form (usato sia da execute che
+	// da prenotaSerie)
+	private void compila(Prenotazione p, Campo campo, LocalDate giorno, LocalTime inizio, Giocatore giocatore,
+			boolean admin) {
+		// a chi è intestata
+		if (admin) {
+			if (idGiocatore > 0) {
+				p.setOrganizzatore(new GiocatoreDAOHibernateImpl().getGiocatore(idGiocatore));
+				p.setNomeOspite(null);
+				p.setTelefonoOspite(null);
+			} else {
+				p.setOrganizzatore(null);
+				p.setNomeOspite(nomeOspite);
+				p.setTelefonoOspite(telefonoOspite);
+			}
+		} else {
+			p.setOrganizzatore(giocatore);
+		}
+
+		p.setCampo(campo);
+		p.setData(giorno);
+		p.setOraInizio(inizio);
+		p.setDurata(durata);
+		if (durata == 60)
+			p.setPrezzo(campo.getTariffa60());
+		else
+			p.setPrezzo(campo.getTariffa90());
+
+		// partita aperta: solo per il padel, sul tennis si ignora
+		if (campo instanceof CampoPadel)
+			p.setPostiLiberi(postiLiberi);
+		else
+			p.setPostiLiberi(0);
 	}
 
 	// PROPRIA: chi può modificare questa prenotazione?
@@ -197,6 +247,10 @@ public class PrenotaAction extends ActionSupport {
 
 	public Prenotazione getPrenotazione() {
 		return prenotazione;
+	}
+
+	public List<String> getSaltate() { // NUOVO
+		return saltate;
 	}
 
 	public int getId() {
@@ -269,5 +323,13 @@ public class PrenotaAction extends ActionSupport {
 
 	public void setPostiLiberi(int postiLiberi) {
 		this.postiLiberi = postiLiberi;
+	}
+
+	public int getSettimane() { // NUOVO
+		return settimane;
+	}
+
+	public void setSettimane(int settimane) { // NUOVO
+		this.settimane = settimane;
 	}
 }

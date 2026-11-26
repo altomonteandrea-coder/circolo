@@ -27,6 +27,10 @@
 			list="#{'60':'60 minuti', '90':'90 minuti'}" />
 		<s:select name="postiLiberi" label="Giocatori (solo padel)"
 			list="#{'0':'Siamo al completo', '1':'Manca 1 giocatore (partita aperta)', '2':'Mancano 2 giocatori (partita aperta)', '3':'Mancano 3 giocatori (partita aperta)'}" />
+		<s:if test="id == 0">
+			<s:select name="settimane" label="Ripeti ogni settimana"
+				list="#{'1':'Solo questa volta', '2':'2 settimane', '3':'3 settimane', '4':'4 settimane', '5':'5 settimane', '6':'6 settimane', '7':'7 settimane', '8':'8 settimane', '9':'9 settimane', '10':'10 settimane', '11':'11 settimane', '12':'12 settimane'}" />
+		</s:if>
 		<s:submit value="Prenota" />
 	</s:form>
 

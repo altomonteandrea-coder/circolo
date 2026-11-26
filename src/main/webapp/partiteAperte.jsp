@@ -8,7 +8,13 @@
 	<%@ include file="menuCircolo.jsp"%>
 	<h2>Partite aperte padel</h2>
 
-	<s:if test="partite.isEmpty()">
+	<s:if test="avviso != null">
+		<p class="avviso">
+			<s:property value="avviso" />
+		</p>
+	</s:if>
+
+	<s:if test="nessunaPartita">
 		<p>Nessuna partita aperta al momento.</p>
 	</s:if>
 	<s:else>
@@ -23,14 +29,31 @@
 			</tr>
 			<s:iterator value="partite">
 				<tr>
-					<td><s:property value="data" /></td>
+					<td><s:property value="dataItaliana" /></td>
 					<td><s:property value="oraInizio" /></td>
 					<td><s:property value="intestatario()" /></td>
 					<td><s:iterator value="partecipanti">
 							<s:property value="nome" />
-						</s:iterator></td>
+						</s:iterator> <s:if test="ospitiPartita != null">
+							<s:property value="ospitiPartita" /> (ospiti)
+						</s:if></td>
 					<td><s:property value="postiLiberi" /></td>
-					<td><a href="partecipa.action?id=<s:property value='id'/>">Partecipo</a></td>
+					<td>
+						<%-- il gestore e l'organizzatore di questa partita possono aggiungere altri --%>
+						<s:if
+							test="#session.admin != null || (#session.giocatore != null && organizzatore != null && organizzatore.id == #session.giocatore.id)">
+							<form action="partecipa.action">
+								<input type="hidden" name="id" value="<s:property value='id'/>">
+								<s:select name="idGiocatore" list="giocatori" listKey="id"
+									listValue="nome + ' ' + cognome" headerKey="0"
+									headerValue="Ospite (scrivi il nome)" theme="simple" />
+								<input type="text" name="nomeOspite" placeholder="Nome ospite">
+								<input type="submit" value="Aggiungi">
+							</form>
+						</s:if> <s:else>
+							<a href="partecipa.action?id=<s:property value='id'/>">Partecipo</a>
+						</s:else>
+					</td>
 				</tr>
 			</s:iterator>
 		</table>
