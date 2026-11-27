@@ -57,8 +57,8 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 
 	// ricerca dell'admin con filtri facoltativi: nome, campo, solo future
 	// la query si costruisce aggiungendo un pezzo per ogni filtro compilato
-	@Override
-	public List<Prenotazione> cercaPrenotazioni(String testo, int idCampo, boolean soloFuture) {
+
+	public List<Prenotazione> cercaPrenotazioni(String testo, int idCampo, boolean soloFuture, LocalDate giorno) {
 		boolean conTesto = testo != null && !testo.trim().isEmpty();
 
 		StringBuilder hql = new StringBuilder("select p from Prenotazione p left join p.organizzatore o where 1=1");
@@ -68,6 +68,8 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 			hql.append(" and p.campo.id = :campo");
 		if (soloFuture)
 			hql.append(" and p.data >= :oggi");
+		if (giorno != null)
+			hql.append(" and p.data = :giorno");
 		hql.append(" order by p.data, p.oraInizio");
 
 		Session session = HibernateUtil.getSessionFactory().openSession();
@@ -80,6 +82,8 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 				query.setParameter("campo", idCampo);
 			if (soloFuture)
 				query.setParameter("oggi", LocalDate.now());
+			if (giorno != null)
+				query.setParameter("giorno", giorno);
 			return query.list();
 		} finally {
 			session.close();

@@ -168,9 +168,9 @@ form.ricerca {
 	margin-bottom: 12px;
 }
 
-/* stessa altezza, bordo e arrotondamento per casella, menù, "solo future" e pulsante */
+/* stessa altezza, bordo e arrotondamento per nome, campo, giorno, "solo future" e pulsante */
 form.ricerca input[name="cerca"], form.ricerca select, form.ricerca label,
-	form.ricerca input[type="submit"] {
+	form.ricerca input[name="giorno"], form.ricerca input[type="submit"] {
 	box-sizing: border-box; /* l'altezza include bordo e padding */
 	height: 38px;
 	border-radius: 8px;
@@ -189,6 +189,11 @@ form.ricerca select {
 	padding: 0 10px;
 	border: 1px solid #b0bec5;
 	background: white;
+}
+
+form.ricerca input[name="giorno"] {
+	padding: 0 10px;
+	border: 1px solid #b0bec5;
 }
 
 /* "Solo future": la casella di spunta dentro un riquadro come gli altri */
@@ -280,8 +285,7 @@ a.card {
 a.card:hover {
 	transform: translateY(-3px);
 	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
-	border-color: #2e7d32;
-}
+	border: none; /* solo ombra, come lo stile morbido delle altre card */}
 
 a.card .titolo {
 	font-size: 18px;
@@ -449,13 +453,34 @@ div.numero .valore {
 div.numero .etichetta {
 	color: #546e7a;
 }
+/* nomi dei partecipanti con la × per toglierli */
+span.partecipante {
+	display: inline-block;
+	margin-right: 8px;
+	white-space: nowrap;
+}
 
+a.togli {
+	color: #c62828;
+	font-weight: 700;
+	text-decoration: none;
+	padding: 0 3px;
+}
+
+a.togli:hover {
+	background: #ffcdd2;
+	border-radius: 4px;
+}
 /* ===================== schermi più stretti ===================== */
 /* (qui dentro SOLO le regole che cambiano su schermi piccoli: */
 /*  le regole nuove vanno aggiunte PRIMA di questa sezione)    */
 
 /* più stretti della colonna (portatili piccoli, tablet): margine ai lati */
 @media ( max-width : 1040px) {
+/* padding e bordi stanno DENTRO la larghezza: i riquadri larghi uguali restano allineati */
+*, *::before, *::after {
+	box-sizing: border-box;
+}
 	body>h1, body>h2, body>p, body>div, body>table, body>form, body>ul {
 		margin-left: 16px;
 		margin-right: 16px;

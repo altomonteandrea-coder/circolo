@@ -1,5 +1,6 @@
 package it.unirc.pwm.circolo.action;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.apache.struts2.ActionContext;
@@ -18,6 +19,7 @@ public class AdminPrenotazioniAction extends ActionSupport {
 	private String cerca; // nome del giocatore o dell'ospite
 	private int idCampo; // 0 = tutti i campi
 	private boolean soloFuture; // true = nasconde le prenotazioni passate
+	private String giorno; // dal calendario del form, es. "2026-12-05" (vuoto = tutti i giorni)
 
 	private List<Prenotazione> prenotazioni;
 	private List<Giocatore> giocatori; // per i suggerimenti nella casella di ricerca
@@ -28,7 +30,10 @@ public class AdminPrenotazioniAction extends ActionSupport {
 		if (ActionContext.getContext().getSession().get("admin") == null)
 			return LOGIN;
 
-		prenotazioni = PrenotazioneDAOFactory.getDAO().cercaPrenotazioni(cerca, idCampo, soloFuture);
+		// il giorno arriva come testo: lo trasformo in data solo se è stato scelto
+		LocalDate data = (giorno == null || giorno.isEmpty()) ? null : LocalDate.parse(giorno);
+
+		prenotazioni = PrenotazioneDAOFactory.getDAO().cercaPrenotazioni(cerca, idCampo, soloFuture, data);
 		giocatori = GiocatoreDAOFactory.getDAO().getGiocatori();
 		campi = CampoDAOFactory.getDAO().getCampi();
 		return SUCCESS;
@@ -41,7 +46,8 @@ public class AdminPrenotazioniAction extends ActionSupport {
 
 	// per la JSP: c'è almeno un filtro attivo? (per mostrare "Mostra tutte")
 	public boolean isFiltriAttivi() {
-		return (cerca != null && !cerca.trim().isEmpty()) || idCampo > 0 || soloFuture;
+		return (cerca != null && !cerca.trim().isEmpty()) || idCampo > 0 || soloFuture
+				|| (giorno != null && !giorno.isEmpty());
 	}
 
 	public String getCerca() {
@@ -66,6 +72,14 @@ public class AdminPrenotazioniAction extends ActionSupport {
 
 	public void setSoloFuture(boolean soloFuture) {
 		this.soloFuture = soloFuture;
+	}
+
+	public String getGiorno() {
+		return giorno;
+	}
+
+	public void setGiorno(String giorno) {
+		this.giorno = giorno;
 	}
 
 	public List<Prenotazione> getPrenotazioni() {

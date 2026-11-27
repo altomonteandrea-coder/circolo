@@ -21,12 +21,19 @@
 		</datalist>
 		<s:select name="idCampo" list="campi" listKey="id" listValue="nome"
 			headerKey="0" headerValue="Tutti i campi" theme="simple" />
-		<label><s:checkbox name="soloFuture" theme="simple" /> Solo
-			future</label> <input type="submit" value="Cerca">
+		<input type="date" name="giorno" value="<s:property value='giorno'/>"
+			title="Giorno"> <label><s:checkbox name="soloFuture"
+				theme="simple" /> Solo future</label> <input type="submit" value="Cerca">
 		<s:if test="filtriAttivi">
 			<a href="adminPrenotazioni.action">Mostra tutte</a>
 		</s:if>
 	</form>
+
+	<s:if test="avviso != null">
+		<p class="avviso">
+			<s:property value="avviso" />
+		</p>
+	</s:if>
 
 	<s:if test="nessunRisultato">
 		<p>Nessuna prenotazione trovata.</p>
@@ -45,6 +52,8 @@
 				<th>Azioni</th>
 			</tr>
 			<s:iterator value="prenotazioni">
+				<%-- l'id della prenotazione, da usare dentro l'iteratore dei partecipanti --%>
+				<s:set var="idPartita" value="id" />
 				<tr>
 					<td><s:property value="dataItaliana" /></td>
 					<td><s:property value="oraInizio" /></td>
@@ -55,10 +64,17 @@
 							<span class="vuoto">—</span>
 						</s:if> <s:else>
 							<s:iterator value="partecipanti">
-								<s:property value="nome" />
+								<span class="partecipante"><s:property value="nome" /> <a
+									class="togli" title="Togli dalla partita"
+									href="rimuoviPartecipante.action?da=admin&id=<s:property value='#idPartita'/>&idGiocatore=<s:property value='id'/>"
+									onclick="return confirm('Togliere questo giocatore dalla partita?')">&times;</a></span>
 							</s:iterator>
 							<s:if test="ospitiPartita != null">
-								<s:property value="ospitiPartita" /> (ospiti)
+								<span class="partecipante"><s:property
+										value="ospitiPartita" /> (ospiti) <a class="togli"
+									title="Togli gli ospiti"
+									href="rimuoviPartecipante.action?da=admin&id=<s:property value='#idPartita'/>&idGiocatore=0"
+									onclick="return confirm('Togliere tutti gli ospiti da questa partita?')">&times;</a></span>
 							</s:if>
 							<s:if test="postiLiberi > 0">
 								<b>partita aperta: mancano <s:property value="postiLiberi" /></b>

@@ -16,7 +16,7 @@ public interface PrenotazioneDAO {
 
 	List<Prenotazione> getPrenotazioni();
 
-	List<Prenotazione> cercaPrenotazioni(String testo, int idCampo, boolean soloFuture);
+	List<Prenotazione> cercaPrenotazioni(String testo, int idCampo, boolean soloFuture, LocalDate giorno);
 
 	List<Prenotazione> getPrenotazioniDi(Giocatore g);
 

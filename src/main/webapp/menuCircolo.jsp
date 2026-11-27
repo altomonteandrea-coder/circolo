@@ -1,7 +1,7 @@
 <%@ page pageEncoding="UTF-8"%>
 <%@ taglib prefix="s" uri="/struts-tags"%>
 <link rel="stylesheet"
-	href="${pageContext.request.contextPath}/css/stile.css">
+	href="${pageContext.request.contextPath}/css/stile.css?v=4">
 <div class="barra">
 	<nav class="menu">
 		<s:if test="#session.giocatore != null">

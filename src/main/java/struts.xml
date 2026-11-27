@@ -131,6 +131,13 @@
 			<result type="redirectAction">miePrenotazioni</result>
 		</action>
 
+		<action name="rimuoviPartecipante"
+			class="it.unirc.pwm.circolo.action.RimuoviPartecipanteAction">
+			<interceptor-ref name="secureStack" />
+			<result type="redirectAction">partiteAperte</result>
+			<result name="admin" type="redirectAction">adminPrenotazioni</result>
+		</action>
+
 		<!-- Amministratore -->
 		<action name="adminPrenotazioni"
 			class="it.unirc.pwm.circolo.action.AdminPrenotazioniAction">

@@ -38,6 +38,16 @@
 		<field-validator type="requiredstring">
 			<message key="errore.obbligatorio" />
 		</field-validator>
+		<!-- validatore personalizzato: dichiarato in validators.xml, classe TelefonoValidator -->
+		<field-validator type="telefono">
+			<message key="errore.telefono" />
+		</field-validator>
 	</field>
+
+	<!-- validatore non legato a un campo (come nell'esempio 11 del corso) -->
+	<validator type="expression">
+		<param name="expression">password != email</param>
+		<message key="errore.passwordUgualeEmail" />
+	</validator>
 
 </validators>

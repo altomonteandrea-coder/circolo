@@ -2,85 +2,44 @@ package it.unirc.pwm.circolo.action;
 
 import org.apache.struts2.ActionContext;
 import org.apache.struts2.ActionSupport;
+import org.apache.struts2.ModelDriven;
 
 import it.unirc.pwm.circolo.dao.GiocatoreDAO;
-import it.unirc.pwm.circolo.dao.GiocatoreDAOHibernateImpl;
+import it.unirc.pwm.circolo.dao.GiocatoreDAOFactory;
 import it.unirc.pwm.circolo.model.Giocatore;
 
-public class RegistrazioneAction extends ActionSupport {
+// ModelDriven: Struts mette i valori del form (nome, cognome, email, password, telefono)
+// direttamente nell'oggetto Giocatore restituito da getModel(), senza un attributo
+// e un setter per ogni campo nell'action.
+// I controlli sui campi li fa RegistrazioneAction-validation.xml, prima di execute.
+public class RegistrazioneAction extends ActionSupport implements ModelDriven<Giocatore> {
 
-	// valori che arrivano dal form
-	// (i campi obbligatori, l'email valida e la password lunga almeno 6 caratteri
-	// li controlla RegistrazioneAction-validation.xml, prima di execute)
-	private String nome;
-	private String cognome;
-	private String email;
-	private String password;
-	private String telefono;
+	private Giocatore giocatore;
+
+	public RegistrazioneAction() {
+		giocatore = new Giocatore();
+	}
+
+	@Override
+	public Giocatore getModel() {
+		return giocatore;
+	}
 
 	@Override
 	public String execute() {
 		// 1. email già registrata: questo controllo resta qui, perché serve il database
-		GiocatoreDAO dao = new GiocatoreDAOHibernateImpl();
-		if (dao.getGiocatoreByEmail(email) != null) {
+		GiocatoreDAO dao = GiocatoreDAOFactory.getDAO();
+		if (dao.getGiocatoreByEmail(giocatore.getEmail()) != null) {
 			addActionError(getText("errore.emailUsata"));
 			return INPUT;
 		}
 
-		// 2. creo e salvo il giocatore
-		Giocatore g = new Giocatore();
-		g.setNome(nome);
-		g.setCognome(cognome);
-		g.setEmail(email);
-		g.setPassword(password);
-		g.setTelefono(telefono);
-		g.setAttivo(true);
-		dao.salvaGiocatore(g);
+		// 2. il giocatore è già compilato da Struts: completo e salvo
+		giocatore.setAttivo(true);
+		dao.salvaGiocatore(giocatore);
 
 		// 3. lo considero già entrato
-		ActionContext.getContext().getSession().put("giocatore", g);
+		ActionContext.getContext().getSession().put("giocatore", giocatore);
 		return SUCCESS;
-	}
-
-	// getter e setter: i setter li usa il form, i getter servono a ricompilarlo
-	// dopo un errore
-	public String getNome() {
-		return nome;
-	}
-
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
-
-	public String getCognome() {
-		return cognome;
-	}
-
-	public void setCognome(String cognome) {
-		this.cognome = cognome;
-	}
-
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-	}
-
-	public String getPassword() {
-		return password;
-	}
-
-	public void setPassword(String password) {
-		this.password = password;
-	}
-
-	public String getTelefono() {
-		return telefono;
-	}
-
-	public void setTelefono(String telefono) {
-		this.telefono = telefono;
 	}
 }

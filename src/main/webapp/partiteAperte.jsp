@@ -29,21 +29,32 @@
 				<th>Azioni</th>
 			</tr>
 			<s:iterator value="partite">
+				<%-- per ogni partita: il suo id e se chi guarda può gestirla (gestore o organizzatore) --%>
+				<s:set var="idPartita" value="id" />
+				<s:set var="gestisce"
+					value="#session.admin != null || (#session.giocatore != null && organizzatore != null && organizzatore.id == #session.giocatore.id)" />
 				<tr>
 					<td><s:property value="dataItaliana" /></td>
 					<td><s:property value="oraInizio" /></td>
 					<td><s:property value="campo.nome" /></td>
 					<td><s:property value="intestatario()" /></td>
 					<td><s:iterator value="partecipanti">
-							<s:property value="nome" />
+							<span class="partecipante"><s:property value="nome" /> <s:if
+									test="#gestisce">
+									<a class="togli" title="Togli dalla partita"
+										href="rimuoviPartecipante.action?id=<s:property value='#idPartita'/>&idGiocatore=<s:property value='id'/>"
+										onclick="return confirm('Togliere questo giocatore dalla partita?')">&times;</a>
+								</s:if></span>
 						</s:iterator> <s:if test="ospitiPartita != null">
-							<s:property value="ospitiPartita" /> (ospiti)
+							<span class="partecipante"><s:property
+									value="ospitiPartita" /> (ospiti) <s:if test="#gestisce">
+									<a class="togli" title="Togli gli ospiti"
+										href="rimuoviPartecipante.action?id=<s:property value='#idPartita'/>&idGiocatore=0"
+										onclick="return confirm('Togliere tutti gli ospiti da questa partita?')">&times;</a>
+								</s:if></span>
 						</s:if></td>
 					<td><s:property value="postiLiberi" /></td>
-					<td>
-						<%-- il gestore e l'organizzatore di questa partita possono aggiungere altri --%>
-						<s:if
-							test="#session.admin != null || (#session.giocatore != null && organizzatore != null && organizzatore.id == #session.giocatore.id)">
+					<td><s:if test="#gestisce">
 							<form action="partecipa.action">
 								<input type="hidden" name="id" value="<s:property value='id'/>">
 								<s:select name="idGiocatore" list="giocatori" listKey="id"
@@ -54,8 +65,7 @@
 							</form>
 						</s:if> <s:else>
 							<a href="partecipa.action?id=<s:property value='id'/>">Partecipo</a>
-						</s:else>
-					</td>
+						</s:else></td>
 				</tr>
 			</s:iterator>
 		</table>
