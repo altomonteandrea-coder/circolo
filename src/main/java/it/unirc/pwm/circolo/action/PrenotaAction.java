@@ -26,7 +26,7 @@ public class PrenotaAction extends ActionSupport {
 	private int id; // prenotazione da modificare (0 = nuova)
 	private int idCampo;
 	private String data;
-	private String ora;
+	private LocalTime ora; // convertita da OraConverter (vedi PrenotaAction-conversion.properties)
 	private int durata;
 	private int idGiocatore; // solo per l'admin (0 = ospite)
 	private String nomeOspite;
@@ -51,7 +51,7 @@ public class PrenotaAction extends ActionSupport {
 			if (puoModificare(p)) { // admin, oppure prenotazione del giocatore ancora modificabile
 				idCampo = p.getCampo().getId();
 				data = p.getData().toString();
-				ora = p.getOraInizio().toString();
+				ora = p.getOraInizio();
 				durata = p.getDurata();
 				if (p.getOrganizzatore() != null)
 					idGiocatore = p.getOrganizzatore().getId();
@@ -80,6 +80,12 @@ public class PrenotaAction extends ActionSupport {
 			return INPUT;
 		}
 
+		// l'ora arriva già come LocalTime grazie al convertitore
+		if (ora == null) {
+			addActionError("Scegli un orario");
+			return INPUT;
+		}
+
 		PrenotazioneDAO prenotazioneDao = PrenotazioneDAOFactory.getDAO();
 
 		// si modifica solo se è permesso, altrimenti si tratta come nuova
@@ -94,7 +100,7 @@ public class PrenotaAction extends ActionSupport {
 
 		Campo campo = CampoDAOFactory.getDAO().getCampo(idCampo);
 		LocalDate giorno = LocalDate.parse(data);
-		LocalTime inizio = LocalTime.parse(ora);
+		LocalTime inizio = ora;
 
 		if (LocalDateTime.of(giorno, inizio).isBefore(LocalDateTime.now())) {
 			addActionError("Non puoi prenotare nel passato");
@@ -282,11 +288,11 @@ public class PrenotaAction extends ActionSupport {
 		this.data = data;
 	}
 
-	public String getOra() {
+	public LocalTime getOra() {
 		return ora;
 	}
 
-	public void setOra(String ora) {
+	public void setOra(LocalTime ora) {
 		this.ora = ora;
 	}
 

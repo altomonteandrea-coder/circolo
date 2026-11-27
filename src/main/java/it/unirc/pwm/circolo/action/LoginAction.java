@@ -21,7 +21,7 @@ public class LoginAction extends ActionSupport {
 		Persona p = dao.getPersonaByEmail(email);
 
 		if (p == null || !p.getPassword().equals(password)) {
-			addActionError("Email o password errati");
+			addActionError(getText("errore.login"));
 			return INPUT;
 		}
 

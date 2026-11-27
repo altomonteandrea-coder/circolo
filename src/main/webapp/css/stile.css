@@ -285,7 +285,8 @@ a.card {
 a.card:hover {
 	transform: translateY(-3px);
 	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
-	border: none; /* solo ombra, come lo stile morbido delle altre card */}
+	border: none; /* solo ombra, come lo stile morbido delle altre card */
+}
 
 a.card .titolo {
 	font-size: 18px;
@@ -471,16 +472,22 @@ a.togli:hover {
 	background: #ffcdd2;
 	border-radius: 4px;
 }
+/* link IT | EN nel menù */
+nav.menu a.lingua {
+	font-size: 12px;
+	padding: 4px 6px;
+	opacity: 0.8;
+}
 /* ===================== schermi più stretti ===================== */
 /* (qui dentro SOLO le regole che cambiano su schermi piccoli: */
 /*  le regole nuove vanno aggiunte PRIMA di questa sezione)    */
 
 /* più stretti della colonna (portatili piccoli, tablet): margine ai lati */
 @media ( max-width : 1040px) {
-/* padding e bordi stanno DENTRO la larghezza: i riquadri larghi uguali restano allineati */
-*, *::before, *::after {
-	box-sizing: border-box;
-}
+	/* padding e bordi stanno DENTRO la larghezza: i riquadri larghi uguali restano allineati */
+	*, *::before, *::after {
+		box-sizing: border-box;
+	}
 	body>h1, body>h2, body>p, body>div, body>table, body>form, body>ul {
 		margin-left: 16px;
 		margin-right: 16px;

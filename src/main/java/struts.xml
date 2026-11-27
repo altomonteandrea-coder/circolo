@@ -13,6 +13,10 @@
 	<constant name="struts.allowlist.packageNames"
 		value="it.unirc.pwm" />
 
+	<!-- i testi dell'interfaccia, uno per lingua:
+	     messaggi.properties (it) e messaggi_en.properties (en) -->
+	<constant name="struts.custom.i18n.resources" value="messaggi" />
+
 	<package name="default" namespace="/" extends="struts-default">
 
 		<!-- il portiere per le pagine riservate -->

@@ -5,29 +5,34 @@
 <div class="barra">
 	<nav class="menu">
 		<s:if test="#session.giocatore != null">
-			<a href="home.action">Home</a>
-			<a href="disponibilita.action">Prenota un campo</a>
-			<a href="partiteAperte.action">Partite aperte</a>
-			<a href="miePrenotazioni.action">Le mie prenotazioni</a>
-			<a href="campi.action">Campi e prezzi</a>
-			<a href="logout.action" class="destra">Esci</a>
+			<a href="home.action"><s:text name="menu.home" /></a>
+			<a href="disponibilita.action"><s:text name="menu.prenota" /></a>
+			<a href="partiteAperte.action"><s:text name="menu.partiteAperte" /></a>
+			<a href="miePrenotazioni.action"><s:text
+					name="menu.miePrenotazioni" /></a>
+			<a href="campi.action"><s:text name="menu.campi" /></a>
+			<a href="logout.action" class="destra"><s:text name="menu.esci" /></a>
 		</s:if>
 		<s:elseif test="#session.admin != null">
-			<a href="adminPrenotazioni.action">Tutte le prenotazioni</a>
-			<a href="prenotaForm.action">Prenota per un cliente</a>
-			<a href="disponibilita.action">Disponibilità</a>
-			<a href="partiteAperte.action">Partite aperte</a>
-			<a href="adminCampi.action">Gestione campi</a>
-			<a href="adminStatistiche.action">Statistiche</a>
-			<a href="logout.action" class="destra">Esci</a>
+			<a href="adminPrenotazioni.action"><s:text name="menu.tutte" /></a>
+			<a href="prenotaForm.action"><s:text name="menu.prenotaCliente" /></a>
+			<a href="disponibilita.action"><s:text name="menu.disponibilita" /></a>
+			<a href="partiteAperte.action"><s:text name="menu.partiteAperte" /></a>
+			<a href="adminCampi.action"><s:text name="menu.gestioneCampi" /></a>
+			<a href="adminStatistiche.action"><s:text name="menu.statistiche" /></a>
+			<a href="logout.action" class="destra"><s:text name="menu.esci" /></a>
 		</s:elseif>
 		<s:else>
-			<a href="campi.action">Campi e prezzi</a>
-			<a href="disponibilita.action">Disponibilità</a>
-			<a href="partiteAperte.action">Partite aperte</a>
-			<a href="loginForm.action" class="destra">Accedi</a>
-			<a href="registrazioneForm.action">Registrati</a>
+			<a href="campi.action"><s:text name="menu.campi" /></a>
+			<a href="disponibilita.action"><s:text name="menu.disponibilita" /></a>
+			<a href="partiteAperte.action"><s:text name="menu.partiteAperte" /></a>
+			<a href="loginForm.action" class="destra"><s:text
+					name="menu.accedi" /></a>
+			<a href="registrazioneForm.action"><s:text name="menu.registrati" /></a>
 		</s:else>
+		<%-- cambio lingua: l'interceptor i18n legge request_locale e se lo ricorda in sessione --%>
+		<a href="?request_locale=it" class="lingua">IT</a> <a
+			href="?request_locale=en" class="lingua">EN</a>
 	</nav>
 </div>
 <script>
