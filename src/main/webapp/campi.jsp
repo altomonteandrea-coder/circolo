@@ -7,11 +7,12 @@
 <body>
 	<%@ include file="menuCircolo.jsp"%>
 	<h1>Campi del circolo Faraone</h1>
-	<p>
-		Ciao
-		<s:property value="#session.giocatore.nome" />
-	</p>
-	<table border="1" cellpadding="6">
+
+	<s:if test="#session.giocatore != null">
+		<p>Ciao <s:property value="#session.giocatore.nome" /></p>
+	</s:if>
+
+	<table>
 		<tr>
 			<th>Campo</th>
 			<th>60 minuti</th>
@@ -25,5 +26,15 @@
 			</tr>
 		</s:iterator>
 	</table>
+
+	<div class="dove-siamo">
+		<h2>Dove siamo</h2>
+		<p>
+			<b>Tennis &amp; Padel Club Faraone</b><br>
+			Via Anita Garibaldi, Gallico Superiore (RC)
+		</p>
+		<a class="bottone" href="https://maps.app.goo.gl/JLSbRHNHKr7yRynY7"
+			target="_blank">Come arrivare</a>
+	</div>
 </body>
 </html>

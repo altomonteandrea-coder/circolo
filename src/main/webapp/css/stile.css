@@ -484,7 +484,19 @@ div.numero .valore {
 div.numero .etichetta {
 	color: #546e7a;
 }
+/* ---------- campi: riquadro "Dove siamo" ---------- */
+div.dove-siamo {
+	background: white;
+	border-left: 5px solid #2e7d32;
+	border-radius: 6px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+	padding: 16px 20px;
+	margin-top: 24px;
+}
 
+div.dove-siamo h2 {
+	margin-top: 0;
+}
 /* ===================== schermi più stretti ===================== */
 /* (qui dentro SOLO le regole che cambiano su schermi piccoli: */
 /*  le regole nuove vanno aggiunte PRIMA di questa sezione)    */
