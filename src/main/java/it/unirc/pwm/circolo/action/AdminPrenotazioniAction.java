@@ -2,6 +2,7 @@ package it.unirc.pwm.circolo.action;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.struts2.ActionContext;
 import org.apache.struts2.ActionSupport;
@@ -25,10 +26,16 @@ public class AdminPrenotazioniAction extends ActionSupport {
 	private List<Giocatore> giocatori; // per i suggerimenti nella casella di ricerca
 	private List<Campo> campi; // per il menù dei campi
 
+	private String avviso; // messaggio lasciato da un'altra action (es. partecipante tolto)
+
 	@Override
 	public String execute() {
-		if (ActionContext.getContext().getSession().get("admin") == null)
+		Map<String, Object> sessione = ActionContext.getContext().getSession();
+		if (sessione.get("admin") == null)
 			return LOGIN;
+
+		// messaggio "flash": lo leggo e lo tolgo, così compare una volta sola
+		avviso = (String) sessione.remove("avviso");
 
 		// il giorno arriva come testo: lo trasformo in data solo se è stato scelto
 		LocalDate data = (giorno == null || giorno.isEmpty()) ? null : LocalDate.parse(giorno);
@@ -48,6 +55,10 @@ public class AdminPrenotazioniAction extends ActionSupport {
 	public boolean isFiltriAttivi() {
 		return (cerca != null && !cerca.trim().isEmpty()) || idCampo > 0 || soloFuture
 				|| (giorno != null && !giorno.isEmpty());
+	}
+
+	public String getAvviso() {
+		return avviso;
 	}
 
 	public String getCerca() {
