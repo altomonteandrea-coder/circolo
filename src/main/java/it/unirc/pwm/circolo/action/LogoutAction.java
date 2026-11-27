@@ -7,7 +7,6 @@ public class LogoutAction extends ActionSupport {
 
 	@Override
 	public String execute() {
-		System.out.println("LOGOUT eseguito");
 		ActionContext.getContext().getSession().remove("giocatore");
 		ActionContext.getContext().getSession().remove("admin");
 		return SUCCESS;
