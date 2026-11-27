@@ -1,4 +1,9 @@
 /* ---------- base ---------- */
+/* padding e bordi stanno DENTRO la larghezza: i riquadri larghi uguali restano allineati */
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
 body {
 	font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 	margin: 0;
@@ -67,6 +72,13 @@ nav.menu a.attiva {
 	box-shadow: inset 0 -3px 0 #a5d6a7;
 }
 
+/* link IT | EN nel menù */
+nav.menu a.lingua {
+	font-size: 12px;
+	padding: 4px 6px;
+	opacity: 0.8;
+}
+
 /* ---------- tabelle ---------- */
 table {
 	border-collapse: collapse;
@@ -107,6 +119,25 @@ a.elimina {
 
 span.vuoto {
 	color: #b0bec5; /* il trattino delle celle senza dati, chiaro */
+}
+
+/* nomi dei partecipanti con la × per toglierli */
+span.partecipante {
+	display: inline-block;
+	margin-right: 8px;
+	white-space: nowrap;
+}
+
+a.togli {
+	color: #c62828;
+	font-weight: 700;
+	text-decoration: none;
+	padding: 0 3px;
+}
+
+a.togli:hover {
+	background: #ffcdd2;
+	border-radius: 4px;
 }
 
 /* ---------- form e bottoni ---------- */
@@ -171,7 +202,6 @@ form.ricerca {
 /* stessa altezza, bordo e arrotondamento per nome, campo, giorno, "solo future" e pulsante */
 form.ricerca input[name="cerca"], form.ricerca select, form.ricerca label,
 	form.ricerca input[name="giorno"], form.ricerca input[type="submit"] {
-	box-sizing: border-box; /* l'altezza include bordo e padding */
 	height: 38px;
 	border-radius: 8px;
 	font-size: 14px;
@@ -285,7 +315,7 @@ a.card {
 a.card:hover {
 	transform: translateY(-3px);
 	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
-	border: none; /* solo ombra, come lo stile morbido delle altre card */
+	border-color: transparent; /* il bordo sparisce ma la card non cambia misura */
 }
 
 a.card .titolo {
@@ -298,10 +328,10 @@ a.card .descrizione {
 	color: #546e7a;
 }
 
-/* la prima card è l'azione principale */
+/* la prima card è l'azione principale: verde, senza bordo */
 a.card.principale {
 	background: #2e7d32;
-	border-color: #2e7d32;
+	border-color: transparent;
 	color: white;
 }
 
@@ -454,40 +484,13 @@ div.numero .valore {
 div.numero .etichetta {
 	color: #546e7a;
 }
-/* nomi dei partecipanti con la × per toglierli */
-span.partecipante {
-	display: inline-block;
-	margin-right: 8px;
-	white-space: nowrap;
-}
 
-a.togli {
-	color: #c62828;
-	font-weight: 700;
-	text-decoration: none;
-	padding: 0 3px;
-}
-
-a.togli:hover {
-	background: #ffcdd2;
-	border-radius: 4px;
-}
-/* link IT | EN nel menù */
-nav.menu a.lingua {
-	font-size: 12px;
-	padding: 4px 6px;
-	opacity: 0.8;
-}
 /* ===================== schermi più stretti ===================== */
 /* (qui dentro SOLO le regole che cambiano su schermi piccoli: */
 /*  le regole nuove vanno aggiunte PRIMA di questa sezione)    */
 
 /* più stretti della colonna (portatili piccoli, tablet): margine ai lati */
 @media ( max-width : 1040px) {
-	/* padding e bordi stanno DENTRO la larghezza: i riquadri larghi uguali restano allineati */
-	*, *::before, *::after {
-		box-sizing: border-box;
-	}
 	body>h1, body>h2, body>p, body>div, body>table, body>form, body>ul {
 		margin-left: 16px;
 		margin-right: 16px;
