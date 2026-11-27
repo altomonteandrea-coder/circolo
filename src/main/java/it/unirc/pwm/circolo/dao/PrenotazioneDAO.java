@@ -16,6 +16,8 @@ public interface PrenotazioneDAO {
 
 	List<Prenotazione> getPrenotazioni();
 
+	List<Prenotazione> cercaPrenotazioni(String testo, int idCampo, boolean soloFuture);
+
 	List<Prenotazione> getPrenotazioniDi(Giocatore g);
 
 	List<Prenotazione> getPartecipazioniDi(Giocatore g);
@@ -31,4 +33,13 @@ public interface PrenotazioneDAO {
 	boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata);
 
 	boolean campoLibero(Campo campo, LocalDate data, LocalTime inizio, int durata, int idDaIgnorare);
+
+	Object[] getTotali();
+
+	List<Object[]> getStatistichePerCampo();
+
+	List<Object[]> getOrePiuRichieste();
+
+	List<Object[]> getGiocatoriPiuAttivi();
+
 }

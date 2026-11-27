@@ -61,6 +61,12 @@ nav.menu a.destra {
 	border: 1px solid #a5d6a7;
 }
 
+/* voce del menù della pagina corrente */
+nav.menu a.attiva {
+	background: #2e7d32;
+	box-shadow: inset 0 -3px 0 #a5d6a7;
+}
+
 /* ---------- tabelle ---------- */
 table {
 	border-collapse: collapse;
@@ -90,9 +96,22 @@ tr:nth-child(even) td {
 	background: #f4f9f4;
 }
 
+/* colonna azioni e celle vuote */
+td.azioni {
+	white-space: nowrap; /* i link restano su una riga */
+}
+
+a.elimina {
+	color: #c62828; /* azione distruttiva in rosso */
+}
+
+span.vuoto {
+	color: #b0bec5; /* il trattino delle celle senza dati, chiaro */
+}
+
 /* ---------- form e bottoni ---------- */
-input[type="text"], input[type="password"], input[type="email"], input[type="date"],
-	input[type="time"], select {
+input[type="text"], input[type="search"], input[type="password"], input[type="email"],
+	input[type="date"], input[type="time"], select {
 	padding: 6px;
 	border: 1px solid #b0bec5;
 	border-radius: 4px;
@@ -130,6 +149,68 @@ a.bottone:hover {
 	color: white;
 }
 
+/* asterisco dei campi obbligatori (lo genera Struts) */
+span.required {
+	color: #c62828;
+	font-weight: 700;
+}
+
+/* ---------- ricerca dell'admin: una barra con controlli tutti uguali ---------- */
+form.ricerca {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	flex-wrap: wrap;
+	background: white;
+	padding: 10px 14px;
+	border-radius: 10px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+	margin-bottom: 12px;
+}
+
+/* stessa altezza, bordo e arrotondamento per casella, menù, "solo future" e pulsante */
+form.ricerca input[name="cerca"], form.ricerca select, form.ricerca label,
+	form.ricerca input[type="submit"] {
+	box-sizing: border-box; /* l'altezza include bordo e padding */
+	height: 38px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-family: inherit;
+}
+
+form.ricerca input[name="cerca"] {
+	flex: 1; /* la casella del nome prende lo spazio che avanza */
+	min-width: 240px;
+	padding: 0 12px;
+	border: 1px solid #b0bec5;
+}
+
+form.ricerca select {
+	padding: 0 10px;
+	border: 1px solid #b0bec5;
+	background: white;
+}
+
+/* "Solo future": la casella di spunta dentro un riquadro come gli altri */
+form.ricerca label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 12px;
+	border: 1px solid #b0bec5;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+form.ricerca input[type="submit"] {
+	padding: 0 20px;
+}
+
+form.ricerca a {
+	font-size: 14px;
+	white-space: nowrap;
+}
+
 /* ---------- messaggi ---------- */
 .errorMessage {
 	color: #c62828;
@@ -145,6 +226,20 @@ a.bottone:hover {
 
 .avviso p {
 	margin: 4px 0;
+}
+
+/* nota informativa (es. regola di disdetta) */
+p.nota {
+	background: #e8f5e9;
+	border-left: 5px solid #2e7d32;
+	padding: 10px 14px;
+	border-radius: 6px;
+	font-size: 14px;
+}
+
+p.nota-piccola {
+	font-size: 13px;
+	color: #546e7a;
 }
 
 /* promemoria: icona a sinistra, testo a destra */
@@ -209,7 +304,155 @@ a.card.principale .descrizione {
 	color: #e8f5e9;
 }
 
-/* ---------- schermi più stretti ---------- */
+/* ---------- disponibilità: barra con campo e settimana ---------- */
+div.barra-settimana {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	/* campo a sinistra, frecce al centro, Oggi a destra */
+	gap: 12px;
+	flex-wrap: wrap;
+	background: white;
+	padding: 10px 16px;
+	border-radius: 10px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+	margin-bottom: 12px;
+}
+
+form.scelta-campo {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+form.scelta-campo label {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: #546e7a;
+}
+
+form.scelta-campo select {
+	border-radius: 20px;
+	padding: 6px 12px;
+	border: 1px solid #2e7d32;
+	color: #1b5e20;
+	font-weight: 600;
+}
+
+div.navigazione {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+div.navigazione .periodo {
+	font-weight: 700;
+	min-width: 190px;
+	text-align: center;
+}
+
+a.freccia {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%; /* cerchio */
+	border: 1px solid #2e7d32;
+	color: #2e7d32;
+	text-decoration: none;
+	font-size: 13px;
+}
+
+a.oggi {
+	padding: 6px 14px;
+	border-radius: 20px;
+	border: 1px solid #2e7d32;
+	color: #2e7d32;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+a.freccia:hover, a.oggi:hover {
+	background: #2e7d32;
+	color: white;
+}
+
+/* ---------- disponibilità: la griglia della settimana ---------- */
+table.calendario th, table.calendario td {
+	text-align: center;
+	padding: 6px 4px;
+}
+
+table.calendario td.ora {
+	font-weight: 600;
+	background: #f4f9f4;
+	width: 60px;
+}
+
+/* "table.calendario td.xxx" vince sulle righe a zebra delle altre tabelle */
+table.calendario td.libero {
+	background: #c8e6c9;
+}
+
+table.calendario td.libero a {
+	display: block; /* tutta la casella è cliccabile */
+	color: #1b5e20;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+table.calendario td.libero:hover {
+	background: #81c784;
+}
+
+table.calendario td.occupato {
+	background: #cfd8dc;
+	color: #607d8b;
+	font-size: 13px;
+}
+
+table.calendario td.chiuso {
+	background: #ffcdd2;
+	color: #b71c1c;
+	font-size: 13px;
+}
+
+table.calendario td.passato {
+	background: #eceff1;
+}
+
+/* ---------- statistiche: i due numeri in alto ---------- */
+div.riepilogo {
+	display: flex;
+	gap: 16px;
+}
+
+div.riepilogo div.numero {
+	flex: 1;
+	background: white;
+	border-top: 4px solid #2e7d32;
+	border-radius: 10px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+	padding: 18px;
+}
+
+div.numero .valore {
+	display: block;
+	font-size: 30px;
+	font-weight: 700;
+	color: #1b5e20;
+}
+
+div.numero .etichetta {
+	color: #546e7a;
+}
+
+/* ===================== schermi più stretti ===================== */
+/* (qui dentro SOLO le regole che cambiano su schermi piccoli: */
+/*  le regole nuove vanno aggiunte PRIMA di questa sezione)    */
 
 /* più stretti della colonna (portatili piccoli, tablet): margine ai lati */
 @media ( max-width : 1040px) {

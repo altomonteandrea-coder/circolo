@@ -125,11 +125,23 @@
 			<result type="redirectAction">partiteAperte</result>
 		</action>
 
+		<action name="lasciaPartita"
+			class="it.unirc.pwm.circolo.action.LasciaPartitaAction">
+			<interceptor-ref name="secureStack" />
+			<result type="redirectAction">miePrenotazioni</result>
+		</action>
+
 		<!-- Amministratore -->
 		<action name="adminPrenotazioni"
 			class="it.unirc.pwm.circolo.action.AdminPrenotazioniAction">
 			<interceptor-ref name="secureStack" />
 			<result>/adminPrenotazioni.jsp</result>
+		</action>
+
+		<action name="adminStatistiche"
+			class="it.unirc.pwm.circolo.action.AdminStatisticheAction">
+			<interceptor-ref name="secureStack" />
+			<result>/adminStatistiche.jsp</result>
 		</action>
 
 		<action name="adminElimina"

@@ -14,6 +14,11 @@
 	</h1>
 
 	<s:if test="prossima != null">
+		<p class="nota">
+			Puoi modificare o disdire le tue prenotazioni fino a
+			<s:property value="orePreavviso" />
+			ora prima dell'inizio.
+		</p>
 		<div class="avviso promemoria">
 			<span class="icona">📅</span>
 			<div>

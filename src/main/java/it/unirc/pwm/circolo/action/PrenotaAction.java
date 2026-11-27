@@ -3,20 +3,19 @@ package it.unirc.pwm.circolo.action;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.struts2.ActionContext;
 import org.apache.struts2.ActionSupport;
 
-import it.unirc.pwm.circolo.dao.CampoDAO;
-import it.unirc.pwm.circolo.dao.CampoDAOHibernateImpl;
-import it.unirc.pwm.circolo.dao.GiocatoreDAOHibernateImpl;
+import it.unirc.pwm.circolo.dao.CampoDAOFactory;
+import it.unirc.pwm.circolo.dao.GiocatoreDAOFactory;
 import it.unirc.pwm.circolo.dao.PrenotazioneDAO;
 import it.unirc.pwm.circolo.dao.PrenotazioneDAOFactory;
-import it.unirc.pwm.circolo.dao.SerieDAOHibernateImpl;
+import it.unirc.pwm.circolo.dao.SerieDAOFactory;
 import it.unirc.pwm.circolo.model.Campo;
-import it.unirc.pwm.circolo.model.CampoPadel;
 import it.unirc.pwm.circolo.model.Giocatore;
 import it.unirc.pwm.circolo.model.Prenotazione;
 import it.unirc.pwm.circolo.model.Serie;
@@ -32,14 +31,14 @@ public class PrenotaAction extends ActionSupport {
 	private int idGiocatore; // solo per l'admin (0 = ospite)
 	private String nomeOspite;
 	private String telefonoOspite;
-	private int postiLiberi; // 0 = al completo, 1-3 = partita aperta (solo padel)
-	private int settimane = 1; // NUOVO: 1 = solo questa volta, di più = serie settimanale
+	private int postiLiberi; // 0 = al completo, 1-3 = partita aperta (padel o tennis)
+	private int settimane = 1; // 1 = solo questa volta, di più = serie settimanale
 
 	// valori che servono alle JSP
 	private List<Campo> campi;
 	private List<Giocatore> giocatori;
 	private Prenotazione prenotazione;
-	private List<String> saltate = new ArrayList<>(); // NUOVO: date della serie non prenotate
+	private List<String> saltate = new ArrayList<>(); // date della serie non prenotate (gg/mm/aaaa)
 
 	// 1. mostra il form
 	public String form() {
@@ -49,7 +48,7 @@ public class PrenotaAction extends ActionSupport {
 
 		if (id > 0) {
 			Prenotazione p = PrenotazioneDAOFactory.getDAO().getPrenotazione(id);
-			if (puoModificare(p)) { // PROPRIA: admin, oppure prenotazione del giocatore
+			if (puoModificare(p)) { // admin, oppure prenotazione del giocatore ancora modificabile
 				idCampo = p.getCampo().getId();
 				data = p.getData().toString();
 				ora = p.getOraInizio().toString();
@@ -60,7 +59,7 @@ public class PrenotaAction extends ActionSupport {
 				telefonoOspite = p.getTelefonoOspite();
 				postiLiberi = p.getPostiLiberi();
 			} else {
-				id = 0; // PROPRIA: non è sua, si apre un form vuoto
+				id = 0; // non è sua, o manca meno di 1 ora: si apre un form vuoto
 			}
 		}
 		return INPUT;
@@ -81,10 +80,9 @@ public class PrenotaAction extends ActionSupport {
 			return INPUT;
 		}
 
-		CampoDAO campoDao = new CampoDAOHibernateImpl();
 		PrenotazioneDAO prenotazioneDao = PrenotazioneDAOFactory.getDAO();
 
-		// PROPRIA: si modifica solo se è permesso, altrimenti si tratta come nuova
+		// si modifica solo se è permesso, altrimenti si tratta come nuova
 		Prenotazione esistente = null;
 		if (id > 0) {
 			esistente = prenotazioneDao.getPrenotazione(id);
@@ -94,7 +92,7 @@ public class PrenotaAction extends ActionSupport {
 			}
 		}
 
-		Campo campo = campoDao.getCampo(idCampo);
+		Campo campo = CampoDAOFactory.getDAO().getCampo(idCampo);
 		LocalDate giorno = LocalDate.parse(data);
 		LocalTime inizio = LocalTime.parse(ora);
 
@@ -104,13 +102,12 @@ public class PrenotaAction extends ActionSupport {
 		}
 
 		// l'admin deve scegliere un giocatore oppure scrivere il nome dell'ospite
-		// (spostato qui da sotto, perché serve anche alla serie)
 		if (admin && idGiocatore == 0 && (nomeOspite == null || nomeOspite.isEmpty())) {
 			addActionError("Scegli un giocatore o scrivi il nome dell'ospite");
 			return INPUT;
 		}
 
-		// NUOVO: prenotazione settimanale, solo per le prenotazioni nuove
+		// prenotazione settimanale, solo per le prenotazioni nuove
 		if (settimane > 1 && esistente == null)
 			return prenotaSerie(campo, giorno, inizio, giocatore, admin, prenotazioneDao);
 
@@ -139,8 +136,7 @@ public class PrenotaAction extends ActionSupport {
 		return SUCCESS;
 	}
 
-	// NUOVO: crea una prenotazione per ogni settimana, saltando le date occupate o
-	// chiuse
+	// crea una prenotazione per ogni settimana, saltando le date occupate o chiuse
 	private String prenotaSerie(Campo campo, LocalDate primoGiorno, LocalTime inizio, Giocatore giocatore,
 			boolean admin, PrenotazioneDAO prenotazioneDao) {
 		Serie serie = new Serie();
@@ -149,7 +145,8 @@ public class PrenotaAction extends ActionSupport {
 			LocalDate giorno = primoGiorno.plusWeeks(i);
 
 			if (!campo.apertoIl(giorno) || !prenotazioneDao.campoLibero(campo, giorno, inizio, durata)) {
-				saltate.add(giorno.toString()); // questa settimana no
+				// questa settimana no: me la segno in formato italiano, serve solo da mostrare
+				saltate.add(giorno.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
 				continue;
 			}
 
@@ -167,18 +164,18 @@ public class PrenotaAction extends ActionSupport {
 			return INPUT;
 		}
 
-		new SerieDAOHibernateImpl().salvaSerie(serie); // il cascade salva tutte le prenotazioni
+		SerieDAOFactory.getDAO().salvaSerie(serie); // il cascade salva tutte le prenotazioni
 		return SUCCESS;
 	}
 
-	// NUOVO: riempie una prenotazione con i dati del form (usato sia da execute che
-	// da prenotaSerie)
+	// riempie una prenotazione con i dati del form (usato da execute e da
+	// prenotaSerie)
 	private void compila(Prenotazione p, Campo campo, LocalDate giorno, LocalTime inizio, Giocatore giocatore,
 			boolean admin) {
 		// a chi è intestata
 		if (admin) {
 			if (idGiocatore > 0) {
-				p.setOrganizzatore(new GiocatoreDAOHibernateImpl().getGiocatore(idGiocatore));
+				p.setOrganizzatore(GiocatoreDAOFactory.getDAO().getGiocatore(idGiocatore));
 				p.setNomeOspite(null);
 				p.setTelefonoOspite(null);
 			} else {
@@ -199,27 +196,25 @@ public class PrenotaAction extends ActionSupport {
 		else
 			p.setPrezzo(campo.getTariffa90());
 
-		// partita aperta: solo per il padel, sul tennis si ignora
-		if (campo instanceof CampoPadel)
-			p.setPostiLiberi(postiLiberi);
-		else
-			p.setPostiLiberi(0);
+		// partita aperta: quanti giocatori mancano (0 = al completo), padel o tennis
+		p.setPostiLiberi(postiLiberi);
 	}
 
-	// PROPRIA: chi può modificare questa prenotazione?
+	// chi può modificare questa prenotazione?
 	private boolean puoModificare(Prenotazione p) {
 		if (p == null)
 			return false;
 		if (adminLoggato())
-			return true;
+			return true; // il gestore sempre
 		Giocatore g = giocatoreLoggato();
-		return g != null && p.getOrganizzatore() != null && p.getOrganizzatore().getId() == g.getId();
+		return g != null && p.getOrganizzatore() != null && p.getOrganizzatore().getId() == g.getId()
+				&& p.disdicibile(); // a meno di 1 ora dall'inizio il giocatore non può più cambiarla
 	}
 
 	private void caricaMenu() {
-		campi = new CampoDAOHibernateImpl().getCampi();
+		campi = CampoDAOFactory.getDAO().getCampi();
 		if (adminLoggato())
-			giocatori = new GiocatoreDAOHibernateImpl().getGiocatori();
+			giocatori = GiocatoreDAOFactory.getDAO().getGiocatori();
 	}
 
 	private Giocatore giocatoreLoggato() {
@@ -228,6 +223,16 @@ public class PrenotaAction extends ActionSupport {
 
 	private boolean adminLoggato() {
 		return ActionContext.getContext().getSession().get("admin") != null;
+	}
+
+	// per la nota nelle JSP: fino a quante ore prima si può disdire
+	public int getOrePreavviso() {
+		return Prenotazione.ORE_PREAVVISO;
+	}
+
+	// per la JSP: la serie ha saltato qualche settimana?
+	public boolean isCiSonoDateSaltate() {
+		return !saltate.isEmpty();
 	}
 
 	public List<String> getOrari() {
@@ -249,7 +254,7 @@ public class PrenotaAction extends ActionSupport {
 		return prenotazione;
 	}
 
-	public List<String> getSaltate() { // NUOVO
+	public List<String> getSaltate() {
 		return saltate;
 	}
 
@@ -325,11 +330,11 @@ public class PrenotaAction extends ActionSupport {
 		this.postiLiberi = postiLiberi;
 	}
 
-	public int getSettimane() { // NUOVO
+	public int getSettimane() {
 		return settimane;
 	}
 
-	public void setSettimane(int settimane) { // NUOVO
+	public void setSettimane(int settimane) {
 		this.settimane = settimane;
 	}
 }

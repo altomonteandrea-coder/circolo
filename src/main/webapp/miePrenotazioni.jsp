@@ -7,6 +7,13 @@
 <body>
 	<%@ include file="menuCircolo.jsp"%>
 	<h1>Le mie prenotazioni</h1>
+
+	<s:if test="avviso != null">
+		<p class="avviso">
+			<s:property value="avviso" />
+		</p>
+	</s:if>
+
 	<table border="1" cellpadding="6">
 		<tr>
 			<th>Data</th>
@@ -29,29 +36,39 @@
 						<b>Attenzione: campo chiuso (<s:property
 								value="campo.motivoChiusura" />). Modifica o disdici.
 						</b>
-					</s:if></td>
+					</s:if> <s:else>
+						<span class="vuoto">—</span>
+					</s:else></td>
 				<td><s:if test="risultato != null">
 						<s:property value="risultato.punteggio" />
-					</s:if></td>
-				<td><s:if test="giaIniziata()">
-						<%-- partita passata: si può solo inserire il risultato --%>
-						<a href="risultatoForm.action?id=<s:property value='id'/>">Risultato</a>
 					</s:if> <s:else>
-						<a href="prenotaForm.action?id=<s:property value="id" />">Modifica</a>
-						| <a href="disdici.action?id=<s:property value="id" />"
-							onclick="return confirm('Vuoi davvero disdire questa prenotazione?')">Disdici</a>
-						<s:if test="serie != null">
-							| <a href="disdiciSerie.action?id=<s:property value='serie.id'/>"
-								onclick="return confirm('Vuoi davvero disdire TUTTE le prenotazioni della serie?')">Disdici
-								tutta la serie</a>
-						</s:if>
+						<span class="vuoto">—</span>
 					</s:else></td>
+				<td class="azioni">
+					<%-- tre casi: già iniziata, ancora disdicibile, meno di 1 ora all'inizio --%>
+					<s:if test="giaIniziata()">
+						<a href="risultatoForm.action?id=<s:property value='id'/>">Risultato</a>
+					</s:if> <s:elseif test="disdicibile()">
+						<a href="prenotaForm.action?id=<s:property value="id" />">Modifica</a>
+						| <a class="elimina"
+							href="disdici.action?id=<s:property value="id" />"
+							onclick="return confirm('<s:if test="numeroIscritti() > 0">Ci sono <s:property value="numeroIscritti()" /> giocatori iscritti a questa partita. </s:if>Vuoi davvero disdire questa prenotazione?')">Disdici</a>
+						<s:if test="serie != null">
+							| <a class="elimina"
+								href="disdiciSerie.action?id=<s:property value='serie.id'/>"
+								onclick="return confirm('Vuoi davvero disdire TUTTE le prenotazioni della serie?')">Disdici
+								serie</a>
+						</s:if>
+					</s:elseif> <s:else>
+						<span class="vuoto">non più disdicibile (meno di 1 ora)</span>
+					</s:else>
+				</td>
 			</tr>
 		</s:iterator>
 	</table>
 
 	<h2>Partite a cui partecipi</h2>
-	<s:if test="partecipazioni.isEmpty()">
+	<s:if test="nessunaPartecipazione">
 		<p>Non partecipi a nessuna partita aperta.</p>
 	</s:if>
 	<s:else>
@@ -64,6 +81,7 @@
 				<th>Organizzatore</th>
 				<th>Giocatori</th>
 				<th>Risultato</th>
+				<th>Azioni</th>
 			</tr>
 			<s:iterator value="partecipazioni">
 				<tr>
@@ -79,7 +97,17 @@
 						</s:if></td>
 					<td><s:if test="risultato != null">
 							<s:property value="risultato.punteggio" />
-						</s:if></td>
+						</s:if> <s:else>
+							<span class="vuoto">—</span>
+						</s:else></td>
+					<td class="azioni"><s:if test="disdicibile()">
+							<a class="elimina"
+								href="lasciaPartita.action?id=<s:property value='id'/>"
+								onclick="return confirm('Vuoi davvero lasciare questa partita? Il tuo posto tornerà libero.')">Lascia
+								la partita</a>
+						</s:if> <s:else>
+							<span class="vuoto">—</span>
+						</s:else></td>
 				</tr>
 			</s:iterator>
 		</table>

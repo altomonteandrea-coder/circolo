@@ -8,6 +8,14 @@
 	<%@ include file="menuCircolo.jsp"%>
 	<h1>Prenota un campo</h1>
 	<s:actionerror />
+	<s:if test="#session.giocatore != null">
+		<p class="nota">
+			Potrai modificare o disdire la prenotazione fino a
+			<s:property value="orePreavviso" />
+			ora prima dell'inizio. Dopo, per qualsiasi cambio, contatta il
+			circolo.
+		</p>
+	</s:if>
 	<s:form action="prenota">
 		<s:hidden name="id" />
 		<s:if test="#session.admin != null">
@@ -25,8 +33,8 @@
 		<s:select name="ora" label="Ora di inizio" list="orari" />
 		<s:select name="durata" label="Durata"
 			list="#{'60':'60 minuti', '90':'90 minuti'}" />
-		<s:select name="postiLiberi" label="Giocatori (solo padel)"
-			list="#{'0':'Siamo al completo', '1':'Manca 1 giocatore (partita aperta)', '2':'Mancano 2 giocatori (partita aperta)', '3':'Mancano 3 giocatori (partita aperta)'}" />
+		<s:select name="postiLiberi" label="Cerchi altri giocatori?"
+			list="#{'0':'No, siamo al completo', '1':'Sì, ne manca 1 (partita aperta)', '2':'Sì, ne mancano 2 (partita aperta)', '3':'Sì, ne mancano 3 (partita aperta)'}" />
 		<s:if test="id == 0">
 			<s:select name="settimane" label="Ripeti ogni settimana"
 				list="#{'1':'Solo questa volta', '2':'2 settimane', '3':'3 settimane', '4':'4 settimane', '5':'5 settimane', '6':'6 settimane', '7':'7 settimane', '8':'8 settimane', '9':'9 settimane', '10':'10 settimane', '11':'11 settimane', '12':'12 settimane'}" />

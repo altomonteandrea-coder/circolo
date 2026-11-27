@@ -10,6 +10,7 @@ import java.util.Set;
 public class Prenotazione {
 
 	private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	public static final int ORE_PREAVVISO = 1; // il giocatore può disdire o modificare fino a 1 ora prima
 
 	private int id;
 	private LocalDate data;
@@ -54,6 +55,23 @@ public class Prenotazione {
 	// la partita è già cominciata? (risultato e partite aperte)
 	public boolean giaIniziata() {
 		return LocalDateTime.of(data, oraInizio).isBefore(LocalDateTime.now());
+	}
+
+	// il giocatore può ancora disdire o modificare? (il gestore può sempre)
+	public boolean disdicibile() {
+		return LocalDateTime.now().isBefore(LocalDateTime.of(data, oraInizio).minusHours(ORE_PREAVVISO));
+	}
+
+	// nessun partecipante, nessun ospite e non cerca giocatori (per la cella
+	// "Giocatori")
+	public boolean senzaGiocatori() {
+		return partecipanti.isEmpty() && ospitiPartita == null && postiLiberi == 0;
+	}
+
+	// quanti giocatori registrati si sono uniti (per l'avviso quando
+	// l'organizzatore disdice)
+	public int numeroIscritti() {
+		return partecipanti.size();
 	}
 
 	// la data come la leggono gli italiani: 12/12/2026

@@ -18,6 +18,7 @@
 			<a href="disponibilita.action">Disponibilità</a>
 			<a href="partiteAperte.action">Partite aperte</a>
 			<a href="adminCampi.action">Gestione campi</a>
+			<a href="adminStatistiche.action">Statistiche</a>
 			<a href="logout.action" class="destra">Esci</a>
 		</s:elseif>
 		<s:else>
@@ -29,3 +30,13 @@
 		</s:else>
 	</nav>
 </div>
+<script>
+	// evidenzio la voce del menù della pagina in cui mi trovo
+	var pagina = location.pathname.split('/').pop();
+	document.querySelectorAll('nav.menu a').forEach(function(link) {
+		if (link.getAttribute('href') == pagina)
+			link.classList.add('attiva');
+	});
+
+	
+</script>

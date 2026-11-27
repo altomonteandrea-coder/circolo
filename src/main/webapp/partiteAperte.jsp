@@ -2,11 +2,11 @@
 <%@ taglib prefix="s" uri="/struts-tags"%>
 <html>
 <head>
-<title>Partite aperte padel</title>
+<title>Partite aperte</title>
 </head>
 <body>
 	<%@ include file="menuCircolo.jsp"%>
-	<h2>Partite aperte padel</h2>
+	<h1>Partite aperte</h1>
 
 	<s:if test="avviso != null">
 		<p class="avviso">
@@ -22,15 +22,17 @@
 			<tr>
 				<th>Data</th>
 				<th>Ora</th>
+				<th>Campo</th>
 				<th>Organizzatore</th>
 				<th>Partecipanti</th>
 				<th>Mancano</th>
-				<th></th>
+				<th>Azioni</th>
 			</tr>
 			<s:iterator value="partite">
 				<tr>
 					<td><s:property value="dataItaliana" /></td>
 					<td><s:property value="oraInizio" /></td>
+					<td><s:property value="campo.nome" /></td>
 					<td><s:property value="intestatario()" /></td>
 					<td><s:iterator value="partecipanti">
 							<s:property value="nome" />

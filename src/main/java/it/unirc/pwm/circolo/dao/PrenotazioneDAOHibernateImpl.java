@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-
+import org.hibernate.query.Query;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
@@ -50,6 +50,37 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 		Session session = HibernateUtil.getSessionFactory().openSession();
 		try {
 			return session.createQuery("from Prenotazione order by data, oraInizio", Prenotazione.class).list();
+		} finally {
+			session.close();
+		}
+	}
+
+	// ricerca dell'admin con filtri facoltativi: nome, campo, solo future
+	// la query si costruisce aggiungendo un pezzo per ogni filtro compilato
+	@Override
+	public List<Prenotazione> cercaPrenotazioni(String testo, int idCampo, boolean soloFuture) {
+		boolean conTesto = testo != null && !testo.trim().isEmpty();
+
+		StringBuilder hql = new StringBuilder("select p from Prenotazione p left join p.organizzatore o where 1=1");
+		if (conTesto)
+			hql.append(" and (lower(concat(o.nome, ' ', o.cognome)) like :t or lower(p.nomeOspite) like :t)");
+		if (idCampo > 0)
+			hql.append(" and p.campo.id = :campo");
+		if (soloFuture)
+			hql.append(" and p.data >= :oggi");
+		hql.append(" order by p.data, p.oraInizio");
+
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		try {
+			Query<Prenotazione> query = session.createQuery(hql.toString(), Prenotazione.class);
+			// i parametri si impostano solo per i pezzi aggiunti
+			if (conTesto)
+				query.setParameter("t", "%" + testo.trim().toLowerCase() + "%");
+			if (idCampo > 0)
+				query.setParameter("campo", idCampo);
+			if (soloFuture)
+				query.setParameter("oggi", LocalDate.now());
+			return query.list();
 		} finally {
 			session.close();
 		}
@@ -195,6 +226,59 @@ public class PrenotazioneDAOHibernateImpl implements PrenotazioneDAO {
 				}
 			}
 			return true;
+		} finally {
+			session.close();
+		}
+	}
+
+	// ---------- statistiche per l'admin (query di aggregazione) ----------
+
+	// [numero di prenotazioni, incasso totale]
+	@Override
+	public Object[] getTotali() {
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		try {
+			return session.createQuery("select count(p), sum(p.prezzo) from Prenotazione p", Object[].class)
+					.getSingleResult();
+		} finally {
+			session.close();
+		}
+	}
+
+	// per ogni campo: [nome, numero di prenotazioni, incasso], dal più usato
+	@Override
+	public List<Object[]> getStatistichePerCampo() {
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		try {
+			return session.createQuery("select p.campo.nome, count(p), sum(p.prezzo) from Prenotazione p "
+					+ "group by p.campo.nome order by count(p) desc", Object[].class).list();
+		} finally {
+			session.close();
+		}
+	}
+
+	// le 5 ore di inizio più prenotate: [ora, numero]
+	@Override
+	public List<Object[]> getOrePiuRichieste() {
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		try {
+			return session.createQuery(
+					"select p.oraInizio, count(p) from Prenotazione p " + "group by p.oraInizio order by count(p) desc",
+					Object[].class).setMaxResults(5).list();
+		} finally {
+			session.close();
+		}
+	}
+
+	// i 5 giocatori con più prenotazioni a loro nome: [nome, cognome, numero]
+	@Override
+	public List<Object[]> getGiocatoriPiuAttivi() {
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		try {
+			return session.createQuery(
+					"select o.nome, o.cognome, count(p) from Prenotazione p "
+							+ "join p.organizzatore o group by o.id, o.nome, o.cognome order by count(p) desc",
+					Object[].class).setMaxResults(5).list();
 		} finally {
 			session.close();
 		}

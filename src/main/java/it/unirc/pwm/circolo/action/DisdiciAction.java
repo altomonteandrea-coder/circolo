@@ -21,9 +21,11 @@ public class DisdiciAction extends ActionSupport {
 		PrenotazioneDAO dao = PrenotazioneDAOFactory.getDAO();
 		Prenotazione p = dao.getPrenotazione(id);
 
-		// si può disdire solo una prenotazione che esiste, ha un organizzatore ed è
-		// propria
-		if (p != null && p.getOrganizzatore() != null && p.getOrganizzatore().getId() == giocatore.getId())
+		// si può disdire solo una prenotazione che esiste, è propria
+		// e mancano ancora almeno 1 ora all'inizio (il gestore invece usa adminElimina,
+		// senza limiti)
+		if (p != null && p.getOrganizzatore() != null && p.getOrganizzatore().getId() == giocatore.getId()
+				&& p.disdicibile())
 			dao.eliminaPrenotazione(p);
 
 		return SUCCESS;

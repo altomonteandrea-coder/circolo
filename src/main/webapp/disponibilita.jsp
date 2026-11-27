@@ -6,33 +6,52 @@
 </head>
 <body>
 	<%@ include file="menuCircolo.jsp"%>
-	<h1>
-		Disponibilità del
-		<s:property value="dataItaliana" />
-	</h1>
+	<h1>Disponibilità</h1>
 
-	<s:form action="disponibilita">
-		<s:textfield name="data" label="Giorno" type="date"
-			onchange="this.form.submit()" />
-	</s:form>
+	<div class="barra-settimana">
+		<form action="disponibilita.action" class="scelta-campo">
+			<label for="campo">Campo</label>
+			<s:select id="campo" name="idCampo" list="campi" listKey="id"
+				listValue="nome" theme="simple" onchange="this.form.submit()" />
+			<input type="hidden" name="data" value="<s:property value='data'/>">
+		</form>
 
-	<table border="1" cellpadding="6">
+		<div class="navigazione">
+			<a class="freccia" title="Settimana precedente"
+				href="disponibilita.action?idCampo=<s:property value='idCampo'/>&data=<s:property value='settimanaPrima'/>">&#9664;</a>
+			<span class="periodo"><s:property value="periodo" /></span> <a
+				class="freccia" title="Settimana successiva"
+				href="disponibilita.action?idCampo=<s:property value='idCampo'/>&data=<s:property value='settimanaDopo'/>">&#9654;</a>
+		</div>
+
+		<a class="oggi"
+			href="disponibilita.action?idCampo=<s:property value='idCampo'/>">Oggi</a>
+	</div>
+
+	<table class="calendario">
 		<tr>
 			<th>Ora</th>
-			<s:iterator value="campi">
-				<th><s:property value="nome" /></th>
+			<s:iterator value="intestazioni">
+				<th><s:property /></th>
 			</s:iterator>
 		</tr>
 		<s:iterator value="fasce">
 			<tr>
-				<td><s:property value="ora" /></td>
+				<td class="ora"><s:property value="ora" /></td>
 				<s:iterator value="stati" status="st">
-					<td><s:if test="top == 'libero'">
-							<a
-								href="prenotaForm.action?idCampo=<s:property value="campi[#st.index].id" />&data=<s:property value="data" />&ora=<s:property value="ora" />">libero</a>
-						</s:if> <s:else>
-							<s:property />
-						</s:else></td>
+					<s:if test="top == 'libero'">
+						<td class="libero"><a
+							href="prenotaForm.action?idCampo=<s:property value='idCampo'/>&data=<s:property value='giorniIso[#st.index]'/>&ora=<s:property value='ora'/>">libero</a></td>
+					</s:if>
+					<s:elseif test="top == 'occupato'">
+						<td class="occupato">occupato</td>
+					</s:elseif>
+					<s:elseif test="top == 'chiuso'">
+						<td class="chiuso">chiuso</td>
+					</s:elseif>
+					<s:else>
+						<td class="passato"></td>
+					</s:else>
 				</s:iterator>
 			</tr>
 		</s:iterator>

@@ -46,4 +46,10 @@ public class HomeAction extends ActionSupport {
 	public String getSettimanaDopo() {
 		return prossima.getData().plusWeeks(1).toString();
 	}
+
+	// per la nota sulla regola di disdetta
+	public int getOrePreavviso() {
+		return Prenotazione.ORE_PREAVVISO;
+	}
+
 }

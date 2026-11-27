@@ -16,5 +16,6 @@ public class PersonaDAOHibernateImpl implements PersonaDAO {
 		} finally {
 			session.close();
 		}
+		
 	}
 }
