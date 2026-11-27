@@ -5,7 +5,7 @@ import java.util.List;
 import org.apache.struts2.ActionContext;
 import org.apache.struts2.ActionSupport;
 
-import it.unirc.pwm.circolo.dao.CampoDAOHibernateImpl;
+import it.unirc.pwm.circolo.dao.CampoDAOFactory;
 import it.unirc.pwm.circolo.model.Campo;
 
 public class AdminCampiAction extends ActionSupport {
@@ -17,7 +17,7 @@ public class AdminCampiAction extends ActionSupport {
 		if (ActionContext.getContext().getSession().get("admin") == null)
 			return LOGIN;
 
-		campi = new CampoDAOHibernateImpl().getCampi();
+		campi = CampoDAOFactory.getDAO().getCampi();
 		return SUCCESS;
 	}
 

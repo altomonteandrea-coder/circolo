@@ -4,8 +4,7 @@ import java.util.List;
 
 import org.apache.struts2.ActionSupport;
 
-import it.unirc.pwm.circolo.dao.CampoDAO;
-import it.unirc.pwm.circolo.dao.CampoDAOHibernateImpl;
+import it.unirc.pwm.circolo.dao.CampoDAOFactory;
 import it.unirc.pwm.circolo.model.Campo;
 
 public class CampiAction extends ActionSupport {
@@ -14,8 +13,7 @@ public class CampiAction extends ActionSupport {
 
 	@Override
 	public String execute() {
-		CampoDAO dao = new CampoDAOHibernateImpl();
-		campi = dao.getCampi();
+		campi = CampoDAOFactory.getDAO().getCampi();
 		return SUCCESS;
 	}
 

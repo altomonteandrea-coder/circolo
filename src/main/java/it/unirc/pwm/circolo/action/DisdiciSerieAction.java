@@ -6,7 +6,7 @@ import org.apache.struts2.ActionContext;
 import org.apache.struts2.ActionSupport;
 
 import it.unirc.pwm.circolo.dao.SerieDAO;
-import it.unirc.pwm.circolo.dao.SerieDAOHibernateImpl;
+import it.unirc.pwm.circolo.dao.SerieDAOFactory;
 import it.unirc.pwm.circolo.model.Giocatore;
 import it.unirc.pwm.circolo.model.Prenotazione;
 import it.unirc.pwm.circolo.model.Serie;
@@ -26,7 +26,7 @@ public class DisdiciSerieAction extends ActionSupport {
 		// dove torno alla fine: il gestore alla sua pagina, il giocatore alla sua
 		String ritorno = admin ? "admin" : SUCCESS;
 
-		SerieDAO dao = new SerieDAOHibernateImpl();
+		SerieDAO dao = SerieDAOFactory.getDAO();
 		Serie s = dao.getSerie(id);
 		if (s == null)
 			return ritorno;
