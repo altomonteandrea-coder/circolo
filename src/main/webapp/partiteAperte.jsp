@@ -18,7 +18,7 @@
 		<p>Nessuna partita aperta al momento.</p>
 	</s:if>
 	<s:else>
-		<table border="1">
+		<table>
 			<tr>
 				<th>Data</th>
 				<th>Ora</th>
@@ -49,7 +49,7 @@
 							<span class="partecipante"><s:property
 									value="ospitiPartita" /> (ospiti) <s:if test="#gestisce">
 									<a class="togli" title="Togli gli ospiti"
-										href="rimuoviPartecipante.action?id=<s:property value='#idPartita'/>&idGiocatore=0"
+										href="rimuoviPartecipante.action?id=<s:property value='#idPartita'/>&ospiti=true"
 										onclick="return confirm('Togliere tutti gli ospiti da questa partita?')">&times;</a>
 								</s:if></span>
 						</s:if></td>

@@ -73,7 +73,7 @@
 								<span class="partecipante"><s:property
 										value="ospitiPartita" /> (ospiti) <a class="togli"
 									title="Togli gli ospiti"
-									href="rimuoviPartecipante.action?da=admin&id=<s:property value='#idPartita'/>&idGiocatore=0"
+									href="rimuoviPartecipante.action?da=admin&id=<s:property value='#idPartita'/>&ospiti=true"
 									onclick="return confirm('Togliere tutti gli ospiti da questa partita?')">&times;</a></span>
 							</s:if>
 							<s:if test="postiLiberi > 0">

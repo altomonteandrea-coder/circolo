@@ -15,7 +15,8 @@ import it.unirc.pwm.circolo.model.Prenotazione;
 public class RimuoviPartecipanteAction extends ActionSupport {
 
 	private int id; // la partita
-	private int idGiocatore; // chi togliere; 0 = tutti gli ospiti
+	private int idGiocatore; // il giocatore registrato da togliere
+	private boolean ospiti; // true = togli tutti gli ospiti
 	private String da; // "admin" se si arriva da Tutte le prenotazioni
 
 	private Map<String, Object> sessione;
@@ -40,10 +41,10 @@ public class RimuoviPartecipanteAction extends ActionSupport {
 
 		// caso 1: togliere tutti gli ospiti (sono salvati come testo, es. "Mario,
 		// Luca")
-		if (idGiocatore == 0) {
+		if (ospiti) {
 			if (p.getOspitiPartita() == null)
 				return esito("Non ci sono ospiti da togliere");
-			int quanti = p.getOspitiPartita().split(",").length;
+			int quanti = p.getOspitiPartita().split(",").length; // quanti nomi ci sono
 			p.setOspitiPartita(null);
 			p.setPostiLiberi(p.getPostiLiberi() + quanti);
 			dao.aggiornaPrenotazione(p);
@@ -78,6 +79,10 @@ public class RimuoviPartecipanteAction extends ActionSupport {
 
 	public void setIdGiocatore(int idGiocatore) {
 		this.idGiocatore = idGiocatore;
+	}
+
+	public void setOspiti(boolean ospiti) {
+		this.ospiti = ospiti;
 	}
 
 	public void setDa(String da) {
