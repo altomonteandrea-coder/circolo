@@ -2,8 +2,7 @@ package it.unirc.pwm.circolo.model;
 
 public class CampoTennis extends Campo {
 
-	private String superficie;
-	private double supplementoLuci;
+	private String superficie; // terra rossa, erba, cemento...
 
 	public CampoTennis() {
 	}
@@ -16,18 +15,9 @@ public class CampoTennis extends Campo {
 		this.superficie = superficie;
 	}
 
-	public double getSupplementoLuci() {
-		return supplementoLuci;
-	}
-
-	public void setSupplementoLuci(double supplementoLuci) {
-		this.supplementoLuci = supplementoLuci;
-	}
-
 	@Override
 	public String toString() {
 		return "CampoTennis [id=" + getId() + ", nome=" + getNome() + ", attivo=" + isAttivo() + ", tariffa60="
-				+ getTariffa60() + ", tariffa90=" + getTariffa90() + ", superficie=" + superficie + ", supplementoLuci="
-				+ supplementoLuci + "]";
+				+ getTariffa60() + ", tariffa90=" + getTariffa90() + ", superficie=" + superficie + "]";
 	}
 }

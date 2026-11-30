@@ -26,7 +26,6 @@
 		<joined-subclass name="CampoTennis">
 			<key column="id" />
 			<property name="superficie" not-null="true" />
-			<property name="supplementoLuci" />
 		</joined-subclass>
 	</class>
 </hibernate-mapping>
