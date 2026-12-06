@@ -2,3 +2,6 @@ build/
 bin/
 target/
 *.class
+
+# Librerie: si scaricano a parte, vedi README
+src/main/webapp/WEB-INF/lib/*.jar
