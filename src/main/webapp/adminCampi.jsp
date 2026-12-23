@@ -7,6 +7,7 @@
 <body>
 	<%@ include file="menuCircolo.jsp"%>
 	<h1>Gestione campi</h1>
+	<table>
 		<tr>
 			<th>Campo</th>
 			<th>60 minuti</th>

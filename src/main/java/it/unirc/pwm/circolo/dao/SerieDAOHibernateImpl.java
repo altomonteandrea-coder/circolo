@@ -8,7 +8,6 @@ import it.unirc.pwm.circolo.util.HibernateUtil;
 
 public class SerieDAOHibernateImpl implements SerieDAO {
 
-	// come salvaPrenotazione: grazie al cascade salva anche tutte le prenotazioni
 	@Override
 	public boolean salvaSerie(Serie s) {
 		Session session = HibernateUtil.getSessionFactory().openSession();
@@ -28,19 +27,17 @@ public class SerieDAOHibernateImpl implements SerieDAO {
 		}
 	}
 
-	// come getPrenotazione: è una lettura, quindi niente transazione
 	@Override
 	public Serie getSerie(int id) {
 		Session session = HibernateUtil.getSessionFactory().openSession();
 		try {
-			return session.find(Serie.class, id);
+			return session.createQuery("from Serie s left join fetch s.prenotazioni where s.id = :id", Serie.class)
+					.setParameter("id", id).uniqueResult();
 		} finally {
 			session.close();
 		}
 	}
 
-	// come eliminaPrenotazione: grazie al cascade cancella anche tutte le
-	// prenotazioni
 	@Override
 	public boolean eliminaSerie(int id) {
 		Session session = HibernateUtil.getSessionFactory().openSession();
