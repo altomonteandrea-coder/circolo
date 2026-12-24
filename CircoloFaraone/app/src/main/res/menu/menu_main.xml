@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/aggiorna"
+        android:title="@string/menu_aggiorna"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/mie_partite"
+        android:title="@string/menu_mie_partite"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/come_arrivare"
+        android:title="@string/menu_come_arrivare"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/esci"
+        android:title="@string/menu_esci"
+        app:showAsAction="never" />
+</menu>

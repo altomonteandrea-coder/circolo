@@ -1,0 +1,29 @@
+<resources>
+    <!-- non tradotti: nome dell'app e indirizzo del server -->
+    <string name="app_name" translatable="false">CircoloFaraone</string>
+    <string name="url_server" translatable="false">http://192.168.1.101:8080/circolo/json/</string>
+    <string name="indirizzo_circolo" translatable="false">Tennis &amp; Padel Club Faraone, Via Anita Garibaldi, 89135 Reggio di Calabria</string>
+
+    <!-- schermata principale -->
+    <string name="titolo_partite">Partite aperte</string>
+    <string name="attendere">Attendere</string>
+    <string name="caricamento">Caricamento partite…</string>
+    <string name="nessuna_partita">Nessuna partita aperta</string>
+
+    <!-- menù -->
+    <string name="menu_aggiorna">Aggiorna</string>
+    <string name="menu_mie_partite">Le mie partite</string>
+    <string name="menu_come_arrivare">Come arrivare</string>
+    <string name="menu_esci">Esci</string>
+
+    <!-- finestra "Partecipa" -->
+    <string name="partecipa_titolo">Partecipa</string>
+    <string name="partecipa_domanda">Vuoi partecipare a questa partita?</string>
+    <string name="si">Sì</string>
+    <string name="no">No</string>
+
+    <!-- messaggi -->
+    <string name="server_non_raggiungibile">Server non raggiungibile</string>
+    <string name="server_dati_vecchi">Server non raggiungibile: dati non aggiornati</string>
+    <string name="nessuna_mappa">Nessuna app per le mappe installata</string>
+</resources>

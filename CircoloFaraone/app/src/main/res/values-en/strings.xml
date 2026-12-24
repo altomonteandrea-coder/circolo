@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- main screen -->
+    <string name="titolo_partite">Open matches</string>
+    <string name="attendere">Please wait</string>
+    <string name="caricamento">Loading matches…</string>
+    <string name="nessuna_partita">No open matches</string>
+
+    <!-- menu -->
+    <string name="menu_aggiorna">Refresh</string>
+    <string name="menu_mie_partite">My matches</string>
+    <string name="menu_come_arrivare">Directions</string>
+    <string name="menu_esci">Log out</string>
+
+    <!-- "Join" dialog -->
+    <string name="partecipa_titolo">Join</string>
+    <string name="partecipa_domanda">Do you want to join this match?</string>
+    <string name="si">Yes</string>
+    <string name="no">No</string>
+
+    <!-- messages -->
+    <string name="server_non_raggiungibile">Server unreachable</string>
+    <string name="server_dati_vecchi">Server unreachable: data may be out of date</string>
+    <string name="nessuna_mappa">No maps app installed</string>
+</resources>
