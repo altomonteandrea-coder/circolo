@@ -1,43 +1,65 @@
 # Circolo padel e tennis: prenotazione campi
 
-*English summary: web application to book padel and tennis courts at a sports club. Players register, check availability and book 60 or 90 minute slots; the administrator manages courts, closures and bookings. Built with Java 17, Struts 2, Hibernate (ORM with inheritance mapping) and MySQL, following the MVC and DAO patterns.*
+*English summary: web application to book padel and tennis courts at a sports club. Players register, check availability, book 60 or 90 minute slots (also every week), join open matches and record results; the administrator manages courts, closures and bookings and sees usage statistics. Built with Java 17, Struts 2, Hibernate (XML mapping) and MySQL, following the MVC and DAO patterns.*
 
 Applicazione web per prenotare i campi da padel e da tennis di un circolo sportivo. Progetto d'esame di **Programmazione Web e Mobile** (Università Mediterranea di Reggio Calabria).
 
 ## Funzioni
 
+**Senza login**
+- elenco dei campi, disponibilità e partite aperte.
+
 **Giocatore**
-- registrazione e login;
-- tabella delle disponibilità per giorno e fascia oraria, con i campi chiusi segnalati e il motivo;
-- prenotazione da 60 o 90 minuti, con il prezzo calcolato dalla tariffa del campo;
-- elenco delle proprie prenotazioni e disdetta.
+- registrazione e login, con una home che mostra la prossima partita;
+- prenotazione da 60 o 90 minuti, con il prezzo preso dalla tariffa del campo;
+- prenotazione settimanale fino a 12 settimane: le date occupate o chiuse vengono saltate e segnalate;
+- partite aperte: chi prenota indica quanti giocatori mancano e gli altri possono iscriversi o ritirarsi;
+- modifica e disdetta delle proprie prenotazioni fino a 1 ora prima dell'inizio;
+- inserimento del risultato delle partite che ha organizzato.
 
 **Amministratore**
-- vede ed elimina tutte le prenotazioni;
+- vede, filtra, modifica ed elimina tutte le prenotazioni;
 - prenota anche per un ospite non registrato (nome e telefono);
-- attiva i campi o li chiude per un periodo (dal / al) indicando il motivo, ad esempio la manutenzione: finito il periodo il campo si riapre da solo.
+- attiva i campi o li chiude per un periodo (dal / al) indicando il motivo: finito il periodo il campo si riapre da solo;
+- consulta le statistiche: prenotazioni e incasso, anche per campo, orari più richiesti e giocatori più attivi.
+
+Menu, login e registrazione sono in italiano e in inglese.
 
 ## Tecnologie
 
-- **Java 17**, **Struts 2** (azioni e JSP, pattern MVC)
+- **Java 17**, **Struts 2** (action e JSP, pattern MVC)
 - **Hibernate** con mappatura XML e **MySQL**
-- Pattern **DAO**: un'interfaccia per ogni entità e un'implementazione Hibernate
-- Ereditarietà nel database:
-  - `Persona` → `Giocatore`, `Amministratore` in un'unica tabella con colonna discriminante;
-  - `Campo` → `CampoPadel`, `CampoTennis` con tabelle collegate (joined subclass); il tennis ha in più superficie e supplemento luci.
+- Pattern **DAO** con **Factory**: un'interfaccia, un'implementazione Hibernate e una factory per ogni DAO
+- **Interceptor** di Struts per proteggere le pagine riservate
+- **Validazione** della registrazione con file XML e un validatore personalizzato per il telefono
+- **Convertitore** personalizzato per l'ora di inizio
+- **JSON** per i dati usati dall'app Android (login, partite aperte, iscrizione, le mie partite)
+
+## Modello dei dati
+
+- `Persona` → `Giocatore`, `Amministratore`: ereditarietà in un'unica tabella con colonna discriminante.
+- `Campo` → `CampoPadel`, `CampoTennis`: ereditarietà con tabelle collegate (joined subclass); il tennis ha in più la superficie.
+- `Chiusura`: componente di `Campo`, senza una tabella sua.
+- `Prenotazione`: collegata al campo e all'organizzatore (molti a uno) e ai partecipanti (molti a molti).
+- `Serie`: raggruppa le prenotazioni settimanali (uno a molti).
+- `Risultato`: uno a uno con la prenotazione.
 
 ## Struttura
 
 ```
 src/main/java/it/unirc/pwm/circolo/
-  model/    entità e file di mappatura Hibernate (.hbm.xml)
-  dao/      accesso ai dati
-  action/   azioni Struts (una per operazione)
-  util/     HibernateUtil
-  test/     prove dei DAO
-src/main/java/struts.xml, hibernate.cfg.xml
-src/main/webapp/   pagine JSP
+  model/      entità e file di mappatura Hibernate (.hbm.xml)
+  dao/        accesso ai dati
+  action/     action di Struts
+  json/       action che rispondono in JSON all'app Android
+  converter/  convertitore dell'ora
+  validator/  validatore del telefono
+  util/       HibernateUtil e interceptor del login
+src/main/java/struts.xml, hibernate.cfg.xml, messaggi*.properties
+src/main/webapp/   pagine JSP e foglio di stile
 ```
+
+L'app Android è nel ramo [app-android](https://github.com/altomonteandrea-coder/circolo/tree/app-android/CircoloFaraone).
 
 ## Come avviarlo
 
