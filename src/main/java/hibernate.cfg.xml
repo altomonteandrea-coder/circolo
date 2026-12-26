@@ -13,6 +13,8 @@
 		<property name="connection.serverTimezone">Europe/Rome</property>
 		<property name="hibernate.hbm2ddl.auto">update</property>
 		<property name="show_sql">true</property>
+		<!-- carica i dati collegati a gruppi di 50, invece che uno alla volta -->
+		<property name="hibernate.default_batch_fetch_size">50</property>
 
 		<mapping resource="it/unirc/pwm/circolo/model/Campo.hbm.xml" />
 		<mapping resource="it/unirc/pwm/circolo/model/Persona.hbm.xml" />

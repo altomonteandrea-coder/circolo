@@ -4,8 +4,8 @@ import org.apache.struts2.ActionContext;
 import org.apache.struts2.ActionSupport;
 import org.apache.struts2.ModelDriven;
 
-import it.unirc.pwm.circolo.dao.GiocatoreDAO;
 import it.unirc.pwm.circolo.dao.GiocatoreDAOFactory;
+import it.unirc.pwm.circolo.dao.PersonaDAOFactory;
 import it.unirc.pwm.circolo.model.Giocatore;
 
 // ModelDriven: Struts mette i valori del form (nome, cognome, email, password, telefono)
@@ -27,16 +27,15 @@ public class RegistrazioneAction extends ActionSupport implements ModelDriven<Gi
 
 	@Override
 	public String execute() {
-		// 1. email già registrata: questo controllo resta qui, perché serve il database
-		GiocatoreDAO dao = GiocatoreDAOFactory.getDAO();
-		if (dao.getGiocatoreByEmail(giocatore.getEmail()) != null) {
+		// 1. email già usata da un giocatore o dall'admin: serve il database
+		if (PersonaDAOFactory.getDAO().getPersonaByEmail(giocatore.getEmail()) != null) {
 			addActionError(getText("errore.emailUsata"));
 			return INPUT;
 		}
 
 		// 2. il giocatore è già compilato da Struts: completo e salvo
 		giocatore.setAttivo(true);
-		dao.salvaGiocatore(giocatore);
+		GiocatoreDAOFactory.getDAO().salvaGiocatore(giocatore);
 
 		// 3. lo considero già entrato
 		ActionContext.getContext().getSession().put("giocatore", giocatore);

@@ -33,7 +33,13 @@
 			login -->
 		<global-results>
 			<result name="login" type="redirectAction">loginForm</result>
+			<result name="errore">/errore.jsp</result>
 		</global-results>
+
+		<!-- se una action lancia un'eccezione, si va alla pagina di errore -->
+		<global-exception-mappings>
+			<exception-mapping exception="java.lang.Exception" result="errore" />
+		</global-exception-mappings>
 
 		<!-- ===== PAGINE PUBBLICHE: nessun portiere ===== -->
 

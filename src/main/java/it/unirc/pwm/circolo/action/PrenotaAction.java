@@ -65,9 +65,17 @@ public class PrenotaAction extends ActionSupport {
 		return INPUT;
 	}
 
-	// 2. elabora il form
+	// 2. elabora il form: una richiesta alla volta, così due persone non possono
+	// prenotare lo stesso campo nello stesso istante
 	@Override
 	public String execute() {
+		synchronized (PrenotaAction.class) {
+			return prenota();
+		}
+	}
+
+	// fa i controlli e salva la prenotazione
+	private String prenota() {
 		Giocatore giocatore = giocatoreLoggato();
 		boolean admin = adminLoggato();
 		if (giocatore == null && !admin)
@@ -88,13 +96,13 @@ public class PrenotaAction extends ActionSupport {
 
 		PrenotazioneDAO prenotazioneDao = PrenotazioneDAOFactory.getDAO();
 
-		// si modifica solo se è permesso, altrimenti si tratta come nuova
+		// si modifica solo se è permesso, altrimenti mi fermo con un errore
 		Prenotazione esistente = null;
 		if (id > 0) {
 			esistente = prenotazioneDao.getPrenotazione(id);
 			if (!puoModificare(esistente)) {
-				esistente = null;
-				id = 0;
+				addActionError("Non puoi più modificare questa prenotazione");
+				return INPUT;
 			}
 		}
 
@@ -135,10 +143,17 @@ public class PrenotaAction extends ActionSupport {
 
 		compila(prenotazione, campo, giorno, inizio, giocatore, admin);
 
+		// il DAO restituisce false se il salvataggio non riesce
+		boolean salvata;
 		if (modifica)
-			prenotazioneDao.aggiornaPrenotazione(prenotazione);
+			salvata = prenotazioneDao.aggiornaPrenotazione(prenotazione);
 		else
-			prenotazioneDao.salvaPrenotazione(prenotazione);
+			salvata = prenotazioneDao.salvaPrenotazione(prenotazione);
+
+		if (!salvata) {
+			addActionError("Prenotazione non salvata, riprova");
+			return INPUT;
+		}
 		return SUCCESS;
 	}
 
@@ -170,7 +185,11 @@ public class PrenotaAction extends ActionSupport {
 			return INPUT;
 		}
 
-		SerieDAOFactory.getDAO().salvaSerie(serie); // il cascade salva tutte le prenotazioni
+		// il cascade salva tutte le prenotazioni
+		if (!SerieDAOFactory.getDAO().salvaSerie(serie)) {
+			addActionError("Prenotazioni non salvate, riprova");
+			return INPUT;
+		}
 		return SUCCESS;
 	}
 
